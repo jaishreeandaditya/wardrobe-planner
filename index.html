@@ -39,8 +39,8 @@ input,select{width:100%;height:52px;padding:0 14px;border:1.5px solid var(--line
 .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.hd button{flex:none;font-weight:700;margin:-6px 0 0;padding:0 2px}
 </style>
 <header><h1>Are you the bride or the groom?</h1><p id="gs" role="status">Connecting…</p></header>
-<button class="door" id="herDoor" data-who="jaishree" disabled><span><b>Bride</b><small></small></span><span class="art"></span></button>
-<button class="door" id="hisDoor" data-who="aditya" disabled><span><b>Groom</b><small></small></span><span class="art"></span></button>
+<button class="door" id="herDoor" data-who="jaishree" disabled><span><b>Jaishree</b><small></small></span><span class="art"></span></button>
+<button class="door" id="hisDoor" data-who="aditya" disabled><span><b>Aditya</b><small></small></span><span class="art"></span></button>
 <dialog id="first" aria-labelledby="fh"><div><h2 id="fh"></h2><p id="fp"></p><button class="go" id="fgo">Set up Face ID</button><button id="fno">Not me, go back</button></div></dialog>
 </main>
 <main id="list" hidden>
@@ -339,13 +339,13 @@ function enter(who){dress(who);try{const d=JSON.parse(localStorage['wardrobe-'+w
 $('sw').onclick=async()=>{for(let i=0;i<16&&(Object.keys(pend).length||Object.keys(fly).length);i++){flushAll();await new Promise(r=>setTimeout(r,500))}keep();leave()};
 
 /* ---- Face ID: a passkey made on this phone, checked by the Google script ---- */
-const say=t=>$('gs').textContent=t,doors=[...document.querySelectorAll('.door')],names={aditya:'Aditya',jaishree:'Jaishree'},role={aditya:'groom',jaishree:'bride'};let hi=null,hiAt=0,chosen='';
+const say=t=>$('gs').textContent=t,doors=[...document.querySelectorAll('.door')],names={aditya:'Aditya',jaishree:'Jaishree'};let hi=null,hiAt=0,chosen='';
 const to64=b=>{let t='';for(const x of new Uint8Array(b))t+=String.fromCharCode(x);return btoa(t)},from64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 $('hisDoor').querySelector('.art').innerHTML=garment({type:'Sherwani',palette:['#f3e6cc','#b8323f','#d3a23f']},0,true);$('herDoor').querySelector('.art').innerHTML=garment({type:'Lehenga',palette:['#b3123c','#0b7a4b','#d8a63c']},0,false);
-async function hello(quiet){try{hi=await again(()=>ask('hello'),1);hiAt=Date.now();doors.forEach(d=>{d.disabled=false;d.querySelector('small').textContent=hi.keys[d.dataset.who]?'Open with Face ID':'Set up Face ID'});quiet||say('Tap yours to open your wardrobe.')}catch{say('Can’t reach Google Drive right now. Check your connection.');setTimeout(()=>hello(),5000)}}
-const oopsKey=e=>{say(e?.name==='NotAllowedError'?'Face ID was cancelled. Tap yours to try again.':e?.name==='InvalidStateError'?'This phone already has a passkey for this.':e?.code==='offline'?'Can’t reach Google Drive right now. Try again.':e?.code&&e.message?e.message:'Face ID did not work. Check that iCloud Keychain is on, then try again.');hello(true)};
+async function hello(quiet){try{hi=await again(()=>ask('hello'),1);hiAt=Date.now();doors.forEach(d=>{d.disabled=false;d.querySelector('small').textContent=hi.keys[d.dataset.who]?'Open with Face ID':'Set up Face ID'});quiet||say('Tap your name.')}catch{say('Can’t reach Google Drive right now. Check your connection.');setTimeout(()=>hello(),5000)}}
+const oopsKey=e=>{say(e?.name==='NotAllowedError'?'Face ID was cancelled. Tap your name to try again.':e?.name==='InvalidStateError'?'This phone already has a passkey for this.':e?.code==='offline'?'Can’t reach Google Drive right now. Try again.':e?.code&&e.message?e.message:'Face ID did not work. Check that iCloud Keychain is on, then try again.');hello(true)};
 async function opened(p,who){say('Opening…');doors.forEach(d=>d.disabled=true);const r=await p;token=r.token;mem('token',token);mem('who',who);enter(who)}
-doors.forEach(d=>d.onclick=async()=>{const who=chosen=d.dataset.who,id=hi.keys[who];if(!id){$('fh').textContent='Set up the '+role[who]+'’s wardrobe';$('fp').textContent='Only do this on the '+role[who]+'’s own phone. After this, only the '+role[who]+'’s Face ID opens it.';return $('first').showModal()}
+doors.forEach(d=>d.onclick=async()=>{const who=chosen=d.dataset.who,id=hi.keys[who];if(!id){$('fh').textContent='Set up '+names[who]+'’s wardrobe';$('fp').textContent='Only do this on '+names[who]+'’s own phone. After this, only '+names[who]+'’s Face ID opens it.';return $('first').showModal()}
  try{const c=await navigator.credentials.get({publicKey:{challenge:from64(hi.challenge),rpId:location.hostname,allowCredentials:[{type:'public-key',id:from64(id)}],userVerification:'required',timeout:120000}}),r=c.response;
   await opened(ask('login',{who,id:to64(c.rawId),client:to64(r.clientDataJSON),auth:to64(r.authenticatorData),sig:to64(r.signature)}),who)}catch(e){oopsKey(e)}});
 $('fno').onclick=()=>$('first').close();
