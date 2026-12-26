@@ -80,6 +80,7 @@ input,select{width:100%;height:52px;padding:0 14px;border:1.5px solid var(--line
 #f{max-width:620px;padding-bottom:40px}#f>*{margin-top:26px}label,.lb{display:block;font-weight:700;margin-bottom:7px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{background:var(--soft);border-radius:22px;padding:0 15px;font-size:15px;font-weight:500}
 #ph{position:relative;border-radius:18px;overflow:hidden;background:var(--soft)}#ph>button{display:block;width:100%;padding:0}#big{width:100%;max-height:70vh;object-fit:contain}
+#ov{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}#ph.rub{outline:4px solid var(--pink)}#ph.rub #ov{pointer-events:auto;touch-action:none;cursor:crosshair}
 #ph.pick{outline:4px solid var(--pink)}#ph.pick #big{cursor:crosshair}
 .up{display:grid;place-items:center;align-content:center;gap:6px;width:100%;cursor:pointer;text-align:center;margin:0}.up svg{width:88px;height:150px}#ph .up{padding:26px 16px}
 input[type=file]{position:absolute;width:1px;height:1px;opacity:0;padding:0;border:0}input[type=file]:focus-visible+*{outline:3px solid var(--pink)}
@@ -100,8 +101,8 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;padding:0;bord
 <fieldset class="w" id="f">
 <div><label for="ev">Event</label><input id="ev" maxlength="80" autocomplete="off" placeholder="Name of the event"><div class="chips" id="evc"></div></div>
 <div><p class="lb">Outfit photo</p>
-<div id="ph"><button id="pv" hidden aria-label="See the photo full size"><img id="big" alt="The outfit"></button><label class="up" id="phu"><input type="file" id="pf" accept="image/*"><span id="phs"></span><span class="lnk">Add the outfit photo</span></label><div class="busy" id="pb" hidden>Saving the photo…</div></div>
-<div id="palbox"><div id="pal"></div><p id="names"></p><p class="m" id="hint"></p><div class="row"><button class="lnk" id="cadd">Add a colour</button><button class="lnk" id="crem" hidden>Remove colour</button><button class="lnk" id="cx" hidden>Cancel</button><button class="lnk" id="chg">Change photo</button></div></div></div>
+<div id="ph"><button id="pv" hidden aria-label="See the photo full size"><img id="big" alt="The outfit"></button><canvas id="ov" hidden></canvas><label class="up" id="phu"><input type="file" id="pf" accept="image/*"><span id="phs"></span><span class="lnk">Add the outfit photo</span></label><div class="busy" id="pb" hidden>Saving the photo…</div></div>
+<div id="palbox"><div id="pal"></div><p id="names"></p><p class="m" id="hint"></p><div class="row"><button class="lnk" id="cadd">Add a colour</button><button class="lnk" id="crem" hidden>Remove colour</button><button class="lnk" id="cx" hidden>Cancel</button><button class="lnk" id="aok" hidden>Looks right</button><button class="lnk" id="aed" hidden>Fix the area</button><button class="lnk" id="adn" hidden>Done</button><button class="lnk" id="aag" hidden>Start again</button><button class="lnk" id="acx" hidden>Cancel</button><button class="lnk" id="aop">Outfit area</button><button class="lnk" id="chg">Change photo</button></div></div></div>
 <div><label for="ty">Type of outfit</label><select id="ty"></select><input id="tyo" maxlength="60" placeholder="Write the type" aria-label="Write the type of outfit" style="margin-top:10px" hidden></div>
 <div id="sug" hidden></div>
 <div id="parts"></div>
@@ -146,8 +147,9 @@ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=c=>'#'+c.map(v=>Mat
 function lab([r,g,b]){const f=v=>{v/=255;return v>.04045?((v+.055)/1.055)**2.4:v/12.92};r=f(r);g=f(g);b=f(b);
  const q=t=>t>.008856?Math.cbrt(t):7.787*t+16/116,x=q((.4124*r+.3576*g+.1805*b)/.95047),y=q(.2126*r+.7152*g+.0722*b),z=q((.0193*r+.1192*g+.9505*b)/1.08883);return[116*y-16,500*(x-y),200*(y-z)]}
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),chroma=l=>Math.hypot(l[1],l[2]);
-const NAMED=Object.entries({'Red':'#c8102e','Maroon':'#6d1026','Wine':'#4e1230','Rust':'#a5432a','Coral':'#f2705c','Peach':'#fbc4a4','Blush pink':'#f4cdd0','Baby pink':'#f7b2c4','Rani pink':'#d0186c','Hot pink':'#ee3d8c','Dusty rose':'#c08088','Magenta':'#a3176b','Onion pink':'#b5657a','Orange':'#ef7622','Marigold':'#f8a51b','Mustard':'#c99518','Yellow':'#f9d635','Lemon':'#fbf08c','Gold':'#c9a24b','Champagne':'#ead9b5','Ivory':'#f7f1e3','White':'#ffffff','Beige':'#d8c3a5','Tan':'#b08a62','Brown':'#6b4428','Dark brown':'#38231a','Olive':'#77763a','Mehendi green':'#5f6b1e','Parrot green':'#6fb52c','Mint':'#b4e2c6','Pista':'#c9dba0','Sage':'#9dae91','Emerald':'#0b7a4b','Bottle green':'#10402f','Teal':'#0e7476','Peacock blue':'#075f86','Turquoise':'#3cbfc0','Sky blue':'#9cccec','Powder blue':'#c7dbe8','Royal blue':'#1f47b5','Navy':'#17224d','Lavender':'#c8b5e0','Lilac':'#b995c9','Purple':'#6a2c91','Aubergine':'#3c1a40','Silver':'#c2c5c9','Grey':'#8a8c90','Charcoal':'#3d3e42','Black':'#141214'}).map(([n,h])=>[n,lab(rgb(h))]);
-const cname=h=>{const l=lab(rgb(h));return NAMED.reduce((a,b)=>dist(b[1],l)<dist(a[1],l)?b:a)[0]};
+const NAMED=Object.entries({'Red':'#c8102e','Maroon':'#6d1026','Wine':'#4e1230','Rust':'#a5432a','Coral':'#f2705c','Peach':'#fbc4a4','Blush pink':'#f4cdd0','Baby pink':'#f7b2c4','Rani pink':'#d0186c','Hot pink':'#ee3d8c','Dusty rose':'#c08088','Magenta':'#a3176b','Onion pink':'#b5657a','Orange':'#ef7622','Marigold':'#f8a51b','Mustard':'#c99518','Yellow':'#f9d635','Lemon':'#fbf08c','Gold':'#c9a24b','Champagne':'#ead9b5','Ivory':'#f7f1e3','White':'#ffffff','Beige':'#d8c3a5','Tan':'#b08a62','Brown':'#6b4428','Dark brown':'#38231a','Olive':'#77763a','Mehendi green':'#5f6b1e','Parrot green':'#6fb52c','Mint':'#b4e2c6','Pista':'#c9dba0','Sage':'#9dae91','Emerald':'#0b7a4b','Bottle green':'#10402f','Teal':'#0e7476','Peacock blue':'#075f86','Turquoise':'#3cbfc0','Sky blue':'#9cccec','Powder blue':'#c7dbe8','Royal blue':'#1f47b5','Navy':'#17224d','Lavender':'#c8b5e0','Lilac':'#b995c9','Purple':'#6a2c91','Aubergine':'#3c1a40','Fawn':'#a89a82','Antique gold':'#a88d4f','Silver':'#c2c5c9','Grey':'#8a8c90','Charcoal':'#3d3e42','Black':'#141214'}).map(([n,h])=>[n,lab(rgb(h))]);
+const near=(a,b)=>Math.hypot((a[0]-b[0])*.7,a[1]-b[1],a[2]-b[2]);
+const cname=h=>{const l=lab(rgb(h));return NAMED.reduce((a,b)=>near(b[1],l)<near(a[1],l)?b:a)[0]};
 function cluster(px,k){ // px: [lab,rgb,weight]
  const c=[px.reduce((a,b)=>b[2]>a[2]?b:a)[0]];
  while(c.length<k){let best=null,bd=-1;for(const p of px){const d=Math.min(...c.map(q=>dist(q,p[0])))*Math.sqrt(p[2]);if(d>bd){bd=d;best=p}}if(bd<4)break;c.push(best[0])}
@@ -155,15 +157,34 @@ function cluster(px,k){ // px: [lab,rgb,weight]
   for(const [l,r,w] of px){let m=0,md=1e9;c.forEach((q,i)=>{const d=dist(q,l);if(d<md){md=d;m=i}});const o=out[m];o.w+=w;for(let i=0;i<3;i++){o.l[i]+=l[i]*w;o.r[i]+=r[i]*w}}
   out.forEach((o,i)=>{if(o.w){c[i]=o.l.map(v=>v/o.w)}})}
  return out.map((o,i)=>({w:o.w,l:c[i],r:o.r.map(v=>v/(o.w||1))})).filter(o=>o.w>0)}
-function readPalette(cv){const s=110/Math.max(cv.width,cv.height),W=Math.max(8,Math.round(cv.width*s)),H=Math.max(8,Math.round(cv.height*s)),t=document.createElement('canvas');t.width=W;t.height=H;
- const x=t.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(cv,0,0,W,H);const d=x.getImageData(0,0,W,H).data,all=[],edge=[];
- for(let j=0;j<H;j++)for(let i=0;i<W;i++){const n=(j*W+i)*4,r=[d[n],d[n+1],d[n+2]],l=lab(r),u=(i/W-.5)/.3,v=(j/H-.55)/.42,p=[l,r,.08+Math.exp(-(u*u+v*v))];all.push(p);if(i<W*.07||i>W*.93||j<H*.05)edge.push([l,r,1])}
- const tot=edge.length,bg=cluster(edge,4).filter(c=>c.w>tot*.12).map(c=>c.l),isBg=all.map(p=>bg.some(b=>dist(b,p[0])<13));
- const share=isBg.filter(Boolean).length/all.length; // a close-up fills the frame: then nothing is background
- all.forEach((p,i)=>{if(share<.8&&isBg[i])p[2]*=.012;const h=Math.atan2(p[0][2],p[0][1])*57.3,c=chroma(p[0]);if(h>30&&h<72&&c>14&&c<38&&p[0][0]>35&&p[0][0]<82)p[2]*=.4;if(p[0][0]<16&&c<9)p[2]*=.5});
- let cs=cluster(all,9).sort((a,b)=>b.w-a.w),keep=[];const sum=cs.reduce((a,c)=>a+c.w,0);
- for(const c of cs){const near=keep.find(k=>dist(k.l,c.l)<15);if(near)near.w+=c.w;else keep.push(c)}
- return keep.filter(c=>c.w>sum*.025).map(c=>({...c,s:c.w*(1+chroma(c.l)/60)})).sort((a,b)=>b.s-a.s).slice(0,5).map(c=>hex(c.r))}
+/* small copy of a photo, as colour values */
+function sample(cv){const cw=cv.naturalWidth||cv.width,ch=cv.naturalHeight||cv.height,s=190/Math.max(cw,ch),W=Math.max(8,Math.round(cw*s)),H=Math.max(8,Math.round(ch*s));
+ let t=document.createElement('canvas');t.width=W*4;t.height=H*4;let x=t.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,W*4,H*4);const u=document.createElement('canvas');u.width=W;u.height=H;x=u.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(t,0,0,W,H);
+ const d=x.getImageData(0,0,W,H).data,R=[],L=[];for(let n=0;n<W*H;n++){const r=[d[n*4],d[n*4+1],d[n*4+2]];R.push(r);L.push(lab(r))}return{W,H,R,L}}
+/* cheapest path from the seeds to every point: crossing an edge in the photo costs a lot */
+function spread(S,seeds){const{W,H,L}=S,D=new Float32Array(W*H).fill(1e9),Q=Array.from({length:4000},()=>[]);for(const n of seeds){D[n]=0;Q[0].push(n)}
+ for(let q=0;q<Q.length;q++)for(let k=0;k<Q[q].length;k++){const n=Q[q][k];if((D[n]*10|0)<q)continue;const i=n%W,j=n/W|0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b||i+a<0||j+b<0||i+a>=W||j+b>=H)continue;const m=n+a+b*W,c=D[n]+(.25+Math.min(dist(L[n],L[m]),45)/7)*(a&&b?1.41:1);if(c<D[m]-.01){D[m]=c;const z=c*10|0;if(z<Q.length)Q[z].push(m)}}}return D}
+/* finds the outfit: it sits around the middle, and the sides and top of the photo are mostly not outfit */
+function findOutfit(S){const{W,H,R,L}=S,N=W*H,F=[],B=[],px=n=>[L[n],R[n],1];
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){const u=i/W,v=j/H,n=j*W+i;if(Math.abs(u-.48)<.075&&v>.32&&v<.64)F.push(n);if(u<.07||u>.93||v<.05)B.push(n)}
+ const f=cluster(F.map(px),5).filter(c=>c.w>F.length*.05),b=cluster(B.map(px),8).filter(c=>c.w>B.length*.04),dF=spread(S,F),dB=spread(S,B),M=new Uint8Array(N);
+ for(let n=0;n<N;n++){const u=(n%W)/W,v=(n/W|0)/H,a=Math.min(...f.map(c=>dist(c.l,L[n]))),z=Math.min(...b.map(c=>dist(c.l,L[n]))),near=Math.exp(-(((u-.49)/.28)**4)-(((v-.56)/.46)**4));
+  if(.45*dB[n]/(dF[n]+dB[n]+.01)+.25*(z+6)/(a+z+12)+.3*near>.57&&a<30)M[n]=1}
+ // keep only the part joined to the middle
+ const K=new Uint8Array(N),st=F.filter(n=>M[n]);st.forEach(n=>K[n]=1);while(st.length){const n=st.pop(),i=n%W;for(const m of[i?n-1:-1,i<W-1?n+1:-1,n-W,n+W])if(m>=0&&m<N&&M[m]&&!K[m]){K[m]=1;st.push(m)}}
+ let O=noSkin(S,K);if(O.reduce((a,b)=>a+b,0)<N*.03){O=new Uint8Array(N);F.forEach(n=>O[n]=1)}O.far=dF;return O}
+const skin=l=>{const h=Math.atan2(l[2],l[1])*57.3,c=chroma(l);return h>28&&h<70&&c>15&&c<42&&l[0]>28&&l[0]<82};
+/* hands, face and waist are left out, unless the outfit itself is that colour */
+function noSkin(S,M){let a=0,k=0;M.forEach((m,n)=>{if(m){a++;if(skin(S.L[n]))k++}});return k<a*.4?M.map((m,n)=>m&&!skin(S.L[n])?1:0):M}
+function paletteOf(S,M,sure){const px=[],out=[];M.forEach((m,n)=>(m?px:out).push([S.L[n],S.R[n],1,M.far?.[n]||0]));if(px.length<6)return[];
+ const cs=cluster(px,9).sort((a,b)=>b.w-a.w),keep=[],one=(a,b)=>dist(a,b)<15||Math.hypot(a[1]-b[1],a[2]-b[2])<8&&Math.abs(a[0]-b[0])<24;
+ for(const c of cs){const twin=keep.find(k=>one(k.l,c.l));if(twin)twin.w+=c.w;else keep.push({...c})} // folds and shadows are not separate colours
+ const T=px.length,mine=(c,k)=>px.filter(p=>k.reduce((a,b)=>dist(b.l,p[0])<dist(a.l,p[0])?b:a)===c),far=g=>g.reduce((t,p)=>t+p[3],0)/(g.length||1);let k=keep.filter(c=>c.w>T*.025);
+ if(!sure&&k.length>1&&out.length>T*.3){const f0=far(mine(k[0],k));k=k.filter((c,i)=>!i||c.w>T*.25||far(mine(c,k))<f0*1.08||out.filter(p=>dist(p[0],c.l)<13).length<out.length*.03)} // a small patch off to the side that matches the room is the room
+ // show each colour as it looks in the light, not averaged with its shadows
+ const avg=h=>[0,1,2].map(i=>h.reduce((t,p)=>t+p[1][i],0)/(h.length||1)),top=k.map(c=>{const g=mine(c,k).sort((a,b)=>b[0][0]-a[0][0]),n=g.length;return{r:avg(g.slice(n*.1|0,Math.max(1,n*.5|0))),hi:(q=>avg(q.slice(0,Math.max(1,q.length*.05|0))))((m=>g.filter(p=>p[3]<=m))(g.map(p=>p[3]).sort((a,b)=>a-b)[n*.6|0])),s:c.w*(1+chroma(c.l)/60)}}).sort((a,b)=>b.s-a.s);
+ const res=top.map(t=>t.r);if(res.length<5&&res.length){const hi=top[0].hi,l=lab(hi);if(res.every(q=>dist(lab(q),l)>8))res.push(hi)} // the shine of zari, sequins or embroidery
+ return res.slice(0,5).map(hex)}
 
 /* ---- jewellery ideas: fixed rules, no AI call ---- */
 function family(h){const l=lab(rgb(h)),c=chroma(l),a=(Math.atan2(l[2],l[1])*57.3+360)%360,L=l[0];
@@ -293,7 +314,9 @@ function detail(){const o=rows.get(cur)||{},p=pal(o);
  $('pb').hidden=photoBusy!==cur;$('palbox').hidden=!o.photo;
  $('pal').innerHTML=p.map((h,i)=>`<button type="button" data-i="${i}" style="background:${h}" aria-pressed="${pick===i}" aria-label="${cname(h)}, change or remove"></button>`).join('');
  $('names').textContent=[...new Set(p.map(cname))].join(', ');$('hint').textContent=pick===null?(p.length?'Tap a colour to change or remove it.':''):pick<p.length?'Now tap the photo where the right colour is.':'Tap the photo on the colour you want to add.';
- $('ph').classList.toggle('pick',pick!==null);$('cadd').hidden=pick!==null||p.length>5;$('crem').hidden=pick===null||pick>=p.length;$('cx').hidden=pick===null;$('chg').hidden=pick!==null;
+ $('ph').classList.toggle('pick',pick!==null);$('cadd').hidden=pick!==null||p.length>5;$('crem').hidden=pick===null||pick>=p.length;$('cx').hidden=pick===null;
+ const ar=area&&area.id===o.photo?area.mode:'',rub=ar==='rub';$('chg').hidden=$('aop').hidden=pick!==null||!!ar;if(ar){$('cadd').hidden=true;$('hint').textContent=rub?(area.mine?'Keep rubbing to add more of the outfit.':'Rub your finger over the outfit. Colours will come only from the part you light up.'):'Colours are taken only from the bright part of the photo.'}
+ $('aok').hidden=$('aed').hidden=ar!=='view';$('adn').hidden=$('acx').hidden=!rub;$('aag').hidden=!rub||!area.mine;$('ph').classList.toggle('rub',rub);if($('ov').hidden!==!ar||ar)lightUp();
  const s=ideas(o);$('sug').hidden=!s;if(s)$('sug').innerHTML=`<h3>${ME==='aditya'?'What would go with it':'Jewellery that would suit it'}</h3><p><b>${esc(s.h)}</b></p><p>${esc(s.w)}</p><ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
  for(const q of PARTS){const box=$('p-'+q.k),d=part(o,q.k),ul=box.querySelector('ul'),more=ul.querySelector('.more');box.querySelectorAll('[data-y]').forEach(b=>b.setAttribute('aria-pressed',d.taken===(b.dataset.y==='1')));
   const got=d.items.filter(i=>!isTodo(i)),todo=d.items.filter(isTodo),no=d.taken===false,sel=l=>todo.some(t=>same(t.label,l));
@@ -312,9 +335,21 @@ async function shrink(file){const u=URL.createObjectURL(file);try{const im=new I
 async function store(b,name){if(!assets)throw{message:'The website is not connected to Google Drive yet.'};const r=await assets.upload(b,name);url[r.id]=URL.createObjectURL(b);stash(r.id,b);return r.id}
 const oops=e=>toast(['full','too_large'].includes(e?.code)||!e?.code&&e?.message?e.message:'That photo did not save. Check your connection and add it again.');
 $('pf').onchange=async e=>{const f=e.target.files[0],id=cur;e.target.value='';if(!f)return;photoBusy=id;pick=null;detail();
- try{const{c,b}=await shrink(f),n=await store(b,(rows.get(id)?.event||'Outfit')+' outfit'),old=rows.get(id)?.photo;let p=[];try{p=readPalette(c)}catch{}patch(id,{photo:n,palette:p});drop([old])()}catch(x){oops(x)}photoBusy=null;if(cur===id)detail()};
+ try{const{c,b}=await shrink(f),n=await store(b,(rows.get(id)?.event||'Outfit')+' outfit'),old=rows.get(id)?.photo;let p=[];area=null;try{const S=sample(c),M=findOutfit(S);p=paletteOf(S,M);area={id:n,S,M,mode:'view'}}catch{}patch(id,{photo:n,palette:p});drop([old])()}catch(x){oops(x)}photoBusy=null;if(cur===id)detail()};
 $('chg').onclick=()=>$('pf').click();
-$('pal').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;pick=pick===+i?null:+i;detail()};
+/* ---- which part of the photo is the outfit ---- */
+let area=null;
+function lightUp(){const c=$('ov'),on=area&&area.id===rows.get(cur)?.photo;c.hidden=!on;if(!on)return;const{S,M}=area;c.width=S.W;c.height=S.H;const x=c.getContext('2d'),D=x.createImageData(S.W,S.H);for(let n=0;n<M.length;n++)D.data[n*4+3]=M[n]?0:185;x.putImageData(D,0,0)}
+async function openArea(){const o=rows.get(cur),id=cur;if(!url[o?.photo])return toast('The photo is still loading. Try again in a moment.');const im=$('big');try{await im.decode()}catch{}if(cur!==id)return;pick=null;
+ try{const S=sample(im),M=findOutfit(S);area={id:o.photo,S,M,mode:'rub',mine:false,was:pal(o)};up({palette:paletteOf(S,M)})}catch{area=null;toast('This photo could not be read. Try Change photo.')}$('ph').scrollIntoView({block:'center',behavior:'smooth'})}
+$('aop').onclick=openArea;$('aok').onclick=$('adn').onclick=()=>{area=null;detail()};$('aed').onclick=()=>{area.mode='rub';area.was=pal(rows.get(cur));detail();$('ph').scrollIntoView({block:'center',behavior:'smooth'})};
+$('acx').onclick=()=>{const w=area.was;area=null;up({palette:w})};$('aag').onclick=()=>{area.M=findOutfit(area.S);area.mine=false;up({palette:paletteOf(area.S,area.M)})};
+{const c=$('ov');let last=null;const at=e=>{const b=c.getBoundingClientRect(),{W,H}=area.S,k=Math.min(b.width/W,b.height/H);return[(e.clientX-b.left-(b.width-W*k)/2)/k,(e.clientY-b.top-(b.height-H*k)/2)/k]};
+ const dab=(x,y)=>{const{W,H}=area.S,q=W*.06;for(let j=Math.max(0,y-q|0);j<Math.min(H,y+q);j++)for(let i=Math.max(0,x-q|0);i<Math.min(W,x+q);i++)if(Math.hypot(i-x,j-y)<q)area.M[j*W+i]=1};
+ const go=e=>{const p=at(e),n=Math.ceil(Math.hypot(p[0]-last[0],p[1]-last[1])/3)||1;for(let i=1;i<=n;i++)dab(last[0]+(p[0]-last[0])*i/n,last[1]+(p[1]-last[1])*i/n);last=p;lightUp()};
+ c.onpointerdown=e=>{if(area?.mode!=='rub')return;e.preventDefault();c.setPointerCapture(e.pointerId);if(!area.mine){area.M=new Uint8Array(area.M.length);area.mine=true}last=at(e);go(e)};
+ c.onpointermove=e=>{if(last)go(e)};c.onpointerup=c.onpointercancel=()=>{if(!last)return;last=null;const p=paletteOf(area.S,noSkin(area.S,area.M),true);p.length?up({palette:p}):detail()}}
+$('pal').onclick=e=>{const i=e.target.dataset.i;if(i===undefined||area?.mode==='rub')return;area=null;pick=pick===+i?null:+i;detail()};
 $('cadd').onclick=()=>{pick=pal(rows.get(cur)).length;detail();$('ph').scrollIntoView({block:'center',behavior:'smooth'})};$('cx').onclick=()=>{pick=null;detail()};
 $('crem').onclick=()=>{const p=pal(rows.get(cur));p.splice(pick,1);pick=null;up({palette:p})};
 $('pv').onclick=e=>{const o=rows.get(cur);if(pick===null)return zoom(o.photo,'The outfit');if(!e.detail||!url[o.photo])return;
@@ -343,7 +378,7 @@ $('del').onclick=()=>{const id=cur,o=rows.get(id);drafts.delete(id);location.has
  toast((o.event||'Outfit')+' deleted',async()=>{gone.delete(id);rows.set(id,o);list();await kill;patch(id,o);list()},'Undo',8000,()=>{if(!gone.has(id))return;rows.delete(id);drop([o.photo,...PARTS.flatMap(p=>part(o,p.k).items.map(i=>i.id))])()})};
 
 function route(){const h=location.hash.slice(1),id=/^o[a-z0-9]+$/.test(h)?h:null;if(id&&ready&&!rows.has(id)&&!drafts.has(id)){location.hash='';return}
- const ch=id!==cur,from=cur;if(!id&&from)openI=from;cur=id;pick=null;$('gate').hidden=true;$('list').hidden=!!id;$('det').hidden=!id;if(ch){if(document.activeElement!==document.body)document.activeElement.blur();document.querySelectorAll('li[data-id]').forEach(l=>l.remove());state('');document.querySelectorAll('.oth').forEach(f=>{f.hidden=true;f.reset()});scrollTo(0,0)}if(id){detail();if(ch&&jump)$('p-'+jump).scrollIntoView({block:'start'});jump=''}else{list();if(ch&&from)[...$('cards').children].find(c=>c.dataset.c===from)?.scrollIntoView({block:'start'})}}
+ const ch=id!==cur,from=cur;if(!id&&from)openI=from;if(ch)area=null;cur=id;pick=null;$('gate').hidden=true;$('list').hidden=!!id;$('det').hidden=!id;if(ch){if(document.activeElement!==document.body)document.activeElement.blur();document.querySelectorAll('li[data-id]').forEach(l=>l.remove());state('');document.querySelectorAll('.oth').forEach(f=>{f.hidden=true;f.reset()});scrollTo(0,0)}if(id){detail();if(ch&&jump)$('p-'+jump).scrollIntoView({block:'start'});jump=''}else{list();if(ch&&from)[...$('cards').children].find(c=>c.dataset.c===from)?.scrollIntoView({block:'start'})}}
 addEventListener('hashchange',()=>ME&&route());
 const note=t=>{$('note').hidden=!t;$('note').firstChild.textContent=t||''};
 
