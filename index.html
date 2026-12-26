@@ -3,16 +3,17 @@
 <title>Wedding wardrobe</title>
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="googlebot" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#ffc02e" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#4b0e2d" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#4b0e2d" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#4b0e2d" media="(prefers-color-scheme:dark)">
 <meta name="apple-mobile-web-app-title" content="Wardrobe"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Rozha+One&display=swap">
 <style>
 /* marigold field, wine ink, rani pink for actions */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1f0715);--field:light-dark(#ffc02e,#4b0e2d);--ink:light-dark(#3d0a24,#ffeccf);--mute:light-dark(#754459,#d9b1c0);--pink:light-dark(#c2105c,#ff78ad);--on:light-dark(#fff,#2a0616);--soft:light-dark(#fce8f0,#3a1127);--line:light-dark(#e9cbd8,#62274a)}
+/* her page and the first screen: always the wine and pink look; his follows the phone's light or dark setting */
+:root{color-scheme:dark;--bg:light-dark(#fff,#1f0715);--field:light-dark(#ffc02e,#4b0e2d);--ink:light-dark(#3d0a24,#ffeccf);--mute:light-dark(#754459,#d9b1c0);--pink:light-dark(#c2105c,#ff78ad);--on:light-dark(#fff,#2a0616);--soft:light-dark(#fce8f0,#3a1127);--line:light-dark(#e9cbd8,#62274a)}
 /* his page: peacock teal field, ivory ink, copper for actions */
-.him{--bg:light-dark(#fff,#06191c);--field:light-dark(#0d5560,#0b3a42);--ink:light-dark(#0c2b31,#f3e8d4);--mute:light-dark(#46636a,#a9c4c6);--pink:light-dark(#b03c14,#ff9c6e);--on:light-dark(#fff,#2a0d02);--soft:light-dark(#e2f0ef,#10323a);--line:light-dark(#c3d9da,#28525b)}
+.him{color-scheme:light dark;--bg:light-dark(#fff,#06191c);--field:light-dark(#0d5560,#0b3a42);--ink:light-dark(#0c2b31,#f3e8d4);--mute:light-dark(#46636a,#a9c4c6);--pink:light-dark(#b03c14,#ff9c6e);--on:light-dark(#fff,#2a0d02);--soft:light-dark(#e2f0ef,#10323a);--line:light-dark(#c3d9da,#28525b)}
 .him #top,.him #bar,.him #sug,#hisDoor{--ink:#fbf0dc;color:var(--ink)}.him #sug{--pink:#ffb489}#ph,.pic{--gf:var(--soft)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -45,17 +46,24 @@ input,select{width:100%;height:52px;padding:0 14px;border:1.5px solid var(--line
 </main>
 <main id="list" hidden>
 <style>
-#top{background:var(--field);padding-top:26px}#top p{margin-top:6px;font-weight:500}
+#top{background:var(--field);padding-top:26px}#top p{white-space:pre-line;margin-top:6px;font-weight:500}
 #rail{display:flex;gap:4px;overflow-x:auto;padding:22px 18px 18px;margin-top:4px;scrollbar-width:none;background:linear-gradient(var(--ink),var(--ink)) 0 26px/100% 5px no-repeat}
 #rail::-webkit-scrollbar{display:none}
 #rail button{flex:0 0 96px;padding:0;display:block;font-size:14px;line-height:1.2;font-weight:500}
 #rail svg{width:96px;height:168px;display:block}#rail span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 4px 0}
 @media(min-width:900px){#rail{padding-inline:max(18px,calc(50vw - 502px))}#rail button{flex-basis:118px}#rail svg{width:118px;height:190px}}
 #cards{padding-block:8px 120px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));column-gap:36px}
-#cards button{display:grid;grid-template-columns:104px 1fr;gap:16px;width:100%;text-align:left;padding:16px 0;border-bottom:1.5px solid var(--line);align-items:start}
+#cards{align-items:start}#cards article{border-bottom:1.5px solid var(--line);scroll-margin-top:12px}
+.top{display:grid;grid-template-columns:104px 1fr 18px;gap:16px;width:100%;text-align:left;padding:16px 0;align-items:start}
+.top::after{content:"";width:11px;height:11px;margin:9px 3px 0 0;border:solid var(--mute);border-width:0 2.5px 2.5px 0;rotate:45deg}.top[aria-expanded=true]::after{rotate:225deg;margin-top:15px}
+.sm{font-size:15px;line-height:1.35;margin-top:3px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.sm b{font-weight:700}.sm.n{color:var(--pink)}
+.pan{padding-bottom:18px}.pan h3{margin-top:4px;padding-block:8px 4px}.pan ul+h3{margin-top:16px}
+.pan li{display:flex;align-items:center;gap:4px;border-top:1.5px solid var(--line);min-height:56px}.pan .tk{flex:1;display:flex;align-items:center;gap:13px;text-align:left;padding:7px 0;min-height:54px;overflow-wrap:anywhere;font-weight:500}
+.pan .tk i{flex:none;width:28px;height:28px;border-radius:50%;border:2.5px solid var(--pink);display:grid;place-items:center;font:700 16px/1 Mukta,sans-serif}.pan .on i{background:var(--pink);color:var(--on)}.pan .on i::before{content:"✓"}
+.pan small{color:var(--mute);font-size:14px;font-weight:400;display:block;line-height:1.25}.pan .th{flex:none;width:48px;height:48px;padding:0;border-radius:10px;overflow:hidden;background:var(--soft)}.pan .th img{width:48px;height:48px;object-fit:cover}
+.ed{width:100%;background:var(--soft);border-radius:14px;font-weight:700;min-height:52px;margin-top:16px}
 .pic{width:104px;height:138px;border-radius:12px;background:var(--soft);object-fit:cover;object-position:50% 20%;overflow:hidden}.pic svg{width:100%;height:100%;padding:8px}
 #cards h2{font-size:23px;line-height:1.15;overflow-wrap:anywhere}.strip{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:9px 0 8px;max-width:190px}.strip i{flex:1}
-.st{display:flex;flex-wrap:wrap;gap:0 14px;font-size:15px}.st b{font-weight:500}.st .n{color:var(--pink);font-weight:700}
 #say{padding:26px 0;font-size:18px;max-width:34em}
 #add{position:fixed;inset:auto 0 0;padding:12px 18px max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 34%);text-align:center;pointer-events:none}#add button{pointer-events:auto;width:min(100%,420px)}
 .note{background:var(--soft);padding:12px 0;font-weight:500}
@@ -80,6 +88,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;padding:0;bord
 #names{margin-top:8px;font-size:16px}.row{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}
 #sug{background:var(--field);border-radius:18px;padding:18px 18px 20px}#sug p{margin-top:6px}#sug ul{margin-top:10px;display:grid;gap:6px}#sug li{padding-left:22px;position:relative}#sug li::before{content:"";position:absolute;left:3px;top:.5em;width:9px;height:9px;background:var(--pink);rotate:45deg}
 .part{border-top:1.5px solid var(--line);padding-top:20px}.q{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.chips [aria-pressed=true]{background:var(--pink);color:var(--on);font-weight:700}.pk{margin-top:14px}.pk .lb{margin:0}.oth{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}.oth .go{min-height:52px}.part .al{margin-top:20px}.part{scroll-margin-top:60px}
 .yn{display:flex;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;flex:none}.yn button{width:66px;font-weight:700}.yn [aria-pressed=true]{background:var(--pink);color:var(--on)}
 .its{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin-top:16px}@media(min-width:560px){.its{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .its li{position:relative}.its .t{display:block;width:100%;padding:0;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--soft)}.its img{width:100%;height:100%;object-fit:cover}.its input:not([type=file]){margin-top:7px;height:46px;padding:0 10px;font-size:16px}
@@ -125,6 +134,11 @@ const HIS={
  footwear:['e.g. gold mojaris',['Mojaris','Juttis','Kolhapuris','Oxfords','Loafers','Derby shoes','Sneakers','Sandals']]};
 const okHex=h=>/^#[0-9a-f]{6}$/.test(h),pal=o=>(Array.isArray(o?.palette)?o.palette:[]).filter(okHex).slice(0,6);
 const part=(o,k)=>({taken:o?.[k]?.taken,items:Array.isArray(o?.[k]?.items)?o[k].items:[]});
+const isTodo=i=>i.id.startsWith('todo--'),isGot=i=>i.id.startsWith('got---'),bare=i=>/^(todo--|got---)/.test(i),mint=k=>k+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const asGot=i=>isTodo(i)?{...i,id:mint('got---')}:i,same=(a,b)=>(a||'').trim().toLowerCase()===(b||'').trim().toLowerCase();
+/* what is done and what is still to get, for one outfit */
+function checks(o){const done=[],todo=[];for(const q of PARTS){const d=part(o,q.k),t=d.items.filter(isTodo),g=d.items.filter(i=>!isTodo(i)),row=(i,x)=>({k:q.k,part:q.n,id:i?i.id:'',name:i?i.label||q.n:q.n,...x});
+  g.forEach(i=>done.push(row(i,{photo:bare(i.id)?'':i.id})));t.forEach(i=>todo.push(row(i)));if(d.taken===true){if(!g.length)done.push(row(null))}else if(!t.length)todo.push(row(null,{any:1}))}return{done,todo}}
 const tname=o=>o.type==='Other'?(o.typeOther||'Other'):o.type||'';
 
 /* ---- colour ---- */
@@ -201,7 +215,7 @@ function ideas(o){const p=pal(o);if(!p.length)return null;const s=p.map((h,i)=>[
 
 /* ---- garments on the rail ---- */
 let ME='';
-function garment(o,ghost,his){const p=pal(o),a=p[0]||'#e8b6c8',b=p[1]||a,c=p[2]||p[1]||'#c9a24b',I='var(--ink)',S=`stroke="${I}" stroke-width="1.3" stroke-linejoin="round"`,g=(d,f)=>`<path d="${d}" fill="${ghost?'var(--gf,var(--field))':f}" ${S}/>`;
+function garment(o,ghost,his){const p=pal(o),a=p[0]||((his??ME==='aditya')?'#dccfae':'#e8b6c8'),b=p[1]||a,c=p[2]||p[1]||'#c9a24b',I='var(--ink)',S=`stroke="${I}" stroke-width="1.3" stroke-linejoin="round"`,g=(d,f)=>`<path d="${d}" fill="${ghost?'var(--gf,var(--field))':f}" ${S}/>`;
  const top='M29 27Q40 36 51 27L60 44L52 48L50 43L49 54H31L30 43L28 48L20 44Z',legs=f=>g('M27 74H40L37 130H9Q20 100 27 74Z',f)+g('M40 74H53Q60 100 71 130H43Z',f)+g('M11 123L38 123 37 130H9Z',c)+g('M42 123L69 123 71 130H43Z',c),kurta=g('M29 27Q40 36 51 27L61 50L53 53L50 44L56 78H24L30 44L27 53L19 50Z',a);
  const D={Lehenga:()=>g(top,b)+g('M31 57H49Q58 92 74 126Q40 138 6 126Q22 92 31 57Z',a)+g('M9 119Q40 130 71 119L74 126Q40 138 6 126Z',c)+(ghost?'':`<path d="M36 58Q30 95 24 127M44 58Q50 95 56 127M40 58V131" stroke="${c}" stroke-width="1.2" fill="none"/>`)+g('M47 28Q58 52 60 104L69 101Q66 48 51 27Z',c),
  Saree:()=>g(top,b)+g('M30 52H50L58 130Q40 134 22 130Z',a)+g('M50 27Q44 52 28 66L31 78Q52 64 58 44L68 108L76 104L62 40Z',a)+g('M66 98L74 95L76 104L68 108Z',c)+g('M22.5 124Q40 128 57.5 124L58 130Q40 134 22 130Z',c)+(ghost?'':`<path d="M36 72L33 124M41 72V126M46 70L49 124" stroke="${I}" stroke-width=".8" opacity=".5" fill="none"/>`),
@@ -236,21 +250,37 @@ const flushAll=()=>Object.keys(pend).forEach(flush);
 addEventListener('visibilitychange',()=>document.hidden&&flushAll());addEventListener('pagehide',flushAll);addEventListener('online',()=>{failed=false;flushAll();db?.sync()});
 
 let tt,tend;function toast(t,fn,b='Undo',ms=7000,after){tend?.();clearTimeout(tt);const T=$('toast');T.hidden=false;T.firstChild.textContent=t;const B=T.lastChild;B.hidden=!fn;B.textContent=b;tend=()=>{T.hidden=true;tend=null;after?.()};B.onclick=()=>{T.hidden=true;tend=null;clearTimeout(tt);fn()};tt=setTimeout(()=>tend?.(),ms)}
-const drop=ids=>()=>ids.filter(Boolean).forEach(i=>assets?.delete(i).catch(()=>{}));
+const drop=ids=>()=>ids.filter(i=>i&&!bare(i)).forEach(i=>assets?.delete(i).catch(()=>{}));
 
 /* ---- list ---- */
 const sorted=()=>[...rows].filter(([i])=>!gone.has(i)).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
 const put=(el,h)=>{if(el._h!==h){el._h=h;el.innerHTML=h}};
-function list(){const a=sorted(),full=a.filter(([,o])=>PARTS.every(p=>part(o,p.k).taken===true)).length;
- $('sum').textContent='10–11 March, Lucknow'+(a.length?` · ${a.length} outfit${a.length>1?'s':''}`+(full?`, ${full} fully sorted`:''):'');
+let openI=null,jump='';
+const names3=a=>a.map(r=>esc(r.name)).join(', ');
+function list(){const a=sorted(),all=a.map(([,o])=>checks(o)),left=all.reduce((n,c)=>n+c.todo.length,0);if(openI===null&&a.length===1)openI=a[0][0];
+ $('sum').textContent='10–11 March, Lucknow'+(a.length?`\n${a.length} outfit${a.length>1?'s':''}, ${left?left+(left>1?' things':' thing')+' to get':'all sorted'}`:'');
  put($('rail'),a.map(([i,o])=>`<button data-o="${esc(i)}">${garment(o)}<span>${esc(o.event||'No event yet')}</span></button>`).join('')+Array.from({length:Math.max(0,8-a.length)},(_,i)=>`<button data-new aria-label="Add an outfit" ${i?'tabindex="-1"':''}>${garment({type:TYPES[(i+a.length)%7]},1)}</button>`).join(''));
  $('say').hidden=a.length>0;if(ready&&!a.length)$('say').textContent='The rail is empty. Tap a hanger to add the first outfit: its event, a photo, and what goes with it.';
- put($('cards'),a.map(([i,o])=>{const p=pal(o);return`<button data-o="${esc(i)}">${o.photo?`<img class="pic" alt="" data-p="${esc(o.photo)}" src="${src(o.photo)}">`:`<span class="pic">${garment(o)}</span>`}<div><h2>${esc(o.event||'No event yet')}</h2><p class="m">${esc(tname(o)||'Type not chosen')}</p>${p.length?`<div class="strip">${p.map(h=>`<i style="background:${h}"></i>`).join('')}</div>`:''}<p class="st">${PARTS.map(q=>part(o,q.k).taken===true?`<b>✓ ${q.n}</b>`:`<b class="n">${q.n} to get</b>`).join('')}</p></div></button>`}).join(''));a.forEach(([,o])=>o.photo&&!url[o.photo]&&need(o.photo))}
+ const box=$('cards'),old=new Map([...box.children].map(e=>[e.dataset.c,e]));
+ a.forEach(([i,o],n)=>{let el=old.get(i);old.delete(i);if(!el){el=document.createElement('article');el.dataset.c=i;el.innerHTML='<div></div><div class="pan" hidden></div>'}if(box.children[n]!==el)box.insertBefore(el,box.children[n]||null);
+  const p=pal(o),c=all[n],on=openI===i,[top,pan]=el.children;
+  put(top,`<button class="top" data-o="${esc(i)}" aria-expanded="${on}">${o.photo?`<img class="pic" alt="" data-q="${esc(o.photo)}">`:`<span class="pic">${garment(o)}</span>`}<div><h2>${esc(o.event||'No event yet')}</h2><p class="m">${esc(tname(o)||'Type not chosen')}</p>${p.length?`<div class="strip">${p.map(h=>`<i style="background:${h}"></i>`).join('')}</div>`:''}${on?'':(c.done.length?`<p class="sm"><b>Done:</b> ${names3(c.done)}</p>`:'')+(c.todo.length?`<p class="sm n"><b>To get:</b> ${names3(c.todo)}</p>`:'')}</div></button>`);
+  const li=(r,ok)=>`<li><button class="tk${ok?' on':''}" ${r.photo?'disabled':`data-t="${esc(r.id)}"`} data-k="${r.k}" aria-pressed="${ok}"><i></i><span>${esc(r.name)}${same(r.name,r.part)?r.any?'<small>Tap the circle once you have it</small>':'':`<small>${r.part}</small>`}</span></button>${r.photo?`<button class="th" data-z="${esc(r.photo)}" aria-label="See the photo of ${esc(r.name)}"><img alt="" data-q="${esc(r.photo)}"></button>`:r.any?`<button class="lnk" data-j="${r.k}">Choose items</button>`:''}</li>`;
+  pan.hidden=!on;put(pan,on?`<h3>Done</h3>${c.done.length?`<ul>${c.done.map(r=>li(r,true)).join('')}</ul>`:'<p class="m">Nothing yet.</p>'}<h3>Still to get</h3>${c.todo.length?`<ul>${c.todo.map(r=>li(r,false)).join('')}</ul>`:'<p class="m">Nothing left. This outfit is fully sorted.</p>'}<button class="ed" data-e="1">Edit outfit and photos</button>`:'')});
+ old.forEach(e=>e.remove());box.querySelectorAll('img[data-q]').forEach(im=>show(im,im.dataset.q))}
 const open=id=>location.hash=id,fresh=()=>{const id='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);drafts.add(id);open(id)};
-$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o)open(b.dataset.o);else fresh()};
+const setPart=(id,K,items,taken)=>patch(id,{[K]:{taken:taken??!items.some(isTodo),items}});
+/* one tap moves an item between "Still to get" and "Done" */
+function tick(id,K,iid){const o=rows.get(id),was=part(o,K),it=was.items.find(i=>i.id===iid),q=PARTS.find(p=>p.k===K);if(iid&&!it)return;
+ const got=iid?isTodo(it):was.taken!==true;if(!iid)setPart(id,K,was.items,got);else setPart(id,K,was.items.map(i=>i!==it?i:got?asGot(i):{...i,id:mint('todo--')}));list();
+ toast((it?.label||q.n)+(got?' marked as done':' moved back to “Still to get”'),()=>{patch(id,{[K]:was.taken===undefined?{taken:false,items:was.items}:was});list()})}
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,id=b.closest('article')?.dataset.c;
+ if(d.o){const rail=!id;openI=openI===d.o&&!rail?'':d.o;list();if(rail)[...$('cards').children].find(c=>c.dataset.c===d.o)?.scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(d.t!==undefined)tick(id,d.k,d.t);else if(d.z)zoom(d.z,b.getAttribute('aria-label'));else if(d.e)open(id);
+ else if(d.j){const w=part(rows.get(id),d.j);if(w.taken===undefined)patch(id,{[d.j]:{taken:false,items:w.items}});jump=d.j;open(id)}else if(b.id==='new'||d.new!==undefined)fresh()};
 
 /* ---- one outfit ---- */
-$('parts').innerHTML=PARTS.map(p=>`<section class="part" id="p-${p.k}" style="margin-top:24px"><div class="q"><h3>${p.n} taken?</h3><div class="yn" role="group" aria-label="${p.n} taken?"><button data-y="1">Yes</button><button data-y="0">No</button></div></div><ul class="its"><li class="more"><label class="up"><input type="file" id="u-${p.k}" accept="image/*" multiple><span>Add photos</span></label></li></ul></section>`).join('');
+$('parts').innerHTML=PARTS.map(p=>`<section class="part" id="p-${p.k}" style="margin-top:24px"><div class="q"><h3>${p.n} taken?</h3><div class="yn" role="group" aria-label="${p.n} taken?"><button data-y="1">Yes</button><button data-y="0">No</button></div></div><div class="pk" hidden><p class="lb">What do you still need?</p><p class="m">Tap everything that’s pending.</p><div class="chips"></div><form class="oth" hidden><input id="w-${p.k}" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Write what you need" aria-label="Write what you need"><button class="go">Add</button></form></div><p class="m al" hidden>Already have something? Add it here.</p><ul class="its"><li class="more"><label class="up"><input type="file" id="u-${p.k}" accept="image/*" multiple><span>Add photos</span></label></li></ul><button class="lnk mo" hidden>Still need something else?</button></section>`).join('');
 function dress(who){ME=who;const him=who==='aditya',name=him?'Aditya':'Jaishree';document.documentElement.classList.toggle('him',him);document.title=name+'’s wedding wardrobe';$('own').textContent=name+'’s wedding wardrobe';
  document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>him&&(m.content=i?'#0b3a42':'#0d5560'));if(him){TYPES=HIS.types;EVENTS=HIS.events;PARTS.forEach(p=>[p.ph,p.opts]=HIS[p.k])}
 $('evc').innerHTML=EVENTS.map(x=>`<button type="button">${x}</button>`).join('');
@@ -266,8 +296,11 @@ function detail(){const o=rows.get(cur)||{},p=pal(o);
  $('ph').classList.toggle('pick',pick!==null);$('cadd').hidden=pick!==null||p.length>5;$('crem').hidden=pick===null||pick>=p.length;$('cx').hidden=pick===null;$('chg').hidden=pick!==null;
  const s=ideas(o);$('sug').hidden=!s;if(s)$('sug').innerHTML=`<h3>${ME==='aditya'?'What would go with it':'Jewellery that would suit it'}</h3><p><b>${esc(s.h)}</b></p><p>${esc(s.w)}</p><ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
  for(const q of PARTS){const box=$('p-'+q.k),d=part(o,q.k),ul=box.querySelector('ul'),more=ul.querySelector('.more');box.querySelectorAll('[data-y]').forEach(b=>b.setAttribute('aria-pressed',d.taken===(b.dataset.y==='1')));
-  ul.hidden=d.taken!==true&&!d.items.length;ul.querySelectorAll('li[data-id]').forEach(li=>d.items.some(i=>i.id===li.dataset.id)||li.remove());
-  for(const it of d.items){let li=[...ul.querySelectorAll('li[data-id]')].find(l=>l.dataset.id===it.id);if(!li){li=document.createElement('li');li.dataset.id=it.id;li.innerHTML=`<button class="t" aria-label="See this photo full size"><img alt=""></button><button class="x" aria-label="Remove this photo"></button><input maxlength="60" list="dl-${q.k}" autocomplete="off" placeholder="${q.ph}" aria-label="What is this?">`;show(li.querySelector('img'),it.id);ul.insertBefore(li,more)}set(li.lastChild,it.label||'')}
+  const got=d.items.filter(i=>!isTodo(i)),todo=d.items.filter(isTodo),no=d.taken===false,sel=l=>todo.some(t=>same(t.label,l));
+  box.querySelector('.pk').hidden=!no;box.querySelector('.al').hidden=!no;box.querySelector('.mo').hidden=d.taken!==true;ul.hidden=d.taken===undefined&&!got.length;
+  if(no)put(box.querySelector('.chips'),[...q.opts.filter(l=>!got.some(g=>same(g.label,l))),...todo.map(t=>t.label).filter(l=>!q.opts.some(x=>same(x,l)))].map(l=>`<button type="button" data-w="${esc(l)}" aria-pressed="${sel(l)}">${esc(l)}</button>`).join('')+'<button type="button" data-oth>+ Other</button>');
+  ul.querySelectorAll('li[data-id]').forEach(li=>got.some(i=>i.id===li.dataset.id)||li.remove());
+  for(const it of got){let li=[...ul.querySelectorAll('li[data-id]')].find(l=>l.dataset.id===it.id);if(!li){const nb=isGot(it);li=document.createElement('li');li.dataset.id=it.id;li.innerHTML=(nb?'<label class="up"><input type="file" accept="image/*" data-f><span>Add a photo</span></label>':'<button class="t" aria-label="See this photo full size"><img alt=""></button>')+`<button class="x" aria-label="Remove this"></button><input maxlength="60" list="dl-${q.k}" autocomplete="off" placeholder="${q.ph}" aria-label="What is this?">`;if(!nb)show(li.querySelector('img'),it.id);ul.insertBefore(li,more)}set(li.lastChild,it.label||'')}
   more.querySelector('span').textContent=upN[cur+q.k]?`Saving ${upN[cur+q.k]}…`:'Add photos'}}
 const up=(p,w)=>{patch(cur,p,w);detail()};
 $('ev').oninput=e=>up({event:e.target.value},1);$('tyo').oninput=e=>up({typeOther:e.target.value},1);$('ty').onchange=e=>{up({type:e.target.value});if(e.target.value==='Other')$('tyo').focus()};
@@ -289,17 +322,28 @@ $('pv').onclick=e=>{const o=rows.get(cur);if(pick===null)return zoom(o.photo,'Th
  try{const c=document.createElement('canvas');c.width=c.height=1;const g=c.getContext('2d'),q=Math.max(4,im.naturalWidth/90);g.imageSmoothingQuality='high';g.drawImage(im,x-q/2,y-q/2,q,q,0,0,1,1);const d=g.getImageData(0,0,1,1).data,p=pal(o);p[pick]=hex([d[0],d[1],d[2]]);pick=null;up({palette:p})}catch{pick=null;detail();toast('The colour could not be read from this photo. Use Change photo to add it again.')}};
 function zoom(id,alt){const d=$('lb');show(d.firstChild,id);d.firstChild.alt=alt;d.showModal()}$('lb').onclick=()=>$('lb').close();
 for(const q of PARTS){const box=$('p-'+q.k),K=q.k,items=(id=cur)=>part(rows.get(id),K).items;
- box.onclick=e=>{const y=e.target.closest('[data-y]'),li=e.target.closest('li[data-id]');if(y)return up({[K]:{taken:y.dataset.y==='1',items:items()}});if(!li)return;const iid=li.dataset.id,it=items().find(i=>i.id===iid);
-  if(e.target.closest('.t'))return zoom(iid,it?.label||q.n);if(e.target.closest('.x')){const id=cur,was=items();up({[K]:{...part(rows.get(id),K),items:was.filter(i=>i.id!==iid)}});toast('Photo removed',()=>{patch(id,{[K]:{...part(rows.get(id),K),items:[...items(id),it]}});if(cur===id)detail()},'Undo',7000,drop([iid]))}};
- box.oninput=e=>{const li=e.target.closest('li[data-id]');if(li)up({[K]:{...part(rows.get(cur),K),items:items().map(i=>i.id===li.dataset.id?{...i,label:e.target.value}:i)}},1)};
+ const oth=box.querySelector('.oth'),want=l=>{const id=cur,a=items();setPart(id,K,[...a,{id:mint('todo--'),label:l}]);detail()};
+ oth.onsubmit=e=>{e.preventDefault();const f=oth.querySelector('input'),v=f.value.trim();f.value='';if(v&&!items().some(i=>same(i.label,v)&&isTodo(i)))want(v);f.focus()};
+ box.onclick=e=>{const y=e.target.closest('[data-y]'),li=e.target.closest('li[data-id]'),w=e.target.closest('[data-w]'),id0=cur;
+  if(w){const l=w.dataset.w,a=items();if(a.some(i=>isTodo(i)&&same(i.label,l))){patch(cur,{[K]:{taken:false,items:a.filter(i=>!(isTodo(i)&&same(i.label,l)))}});detail()}else want(l);return}
+  if(e.target.closest('[data-oth]')){oth.hidden=!oth.hidden;if(!oth.hidden)oth.querySelector('input').focus();return}
+  if(e.target.closest('.mo')){up({[K]:{taken:false,items:items()}});box.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(y){const was=part(rows.get(cur),K),n=was.items.filter(isTodo).length;if(y.dataset.y==='0')return up({[K]:{taken:false,items:was.items}});setPart(cur,K,was.items.map(asGot),true);detail();
+   if(n)toast(n>1?n+' pending items marked as done':was.items.find(isTodo).label+' marked as done',()=>{patch(id0,{[K]:was});if(cur===id0)detail();else if(!cur)list()});return}
+  if(!li)return;const iid=li.dataset.id,it=items().find(i=>i.id===iid);
+  if(e.target.closest('.t'))return zoom(iid,it?.label||q.n);if(e.target.closest('.x')){const id=cur,was=items();up({[K]:{...part(rows.get(id),K),items:was.filter(i=>i.id!==iid)}});toast((it.label||'Photo')+' removed',()=>{patch(id,{[K]:{...part(rows.get(id),K),items:[...items(id),it]}});if(cur===id)detail();else if(!cur)list()},'Undo',7000,drop([iid]))}};
+ box.oninput=e=>{const li=e.target.closest('li[data-id]');if(li&&e.target.type!=='file')up({[K]:{...part(rows.get(cur),K),items:items().map(i=>i.id===li.dataset.id?{...i,label:e.target.value}:i)}},1)};
+ box.onchange=async e=>{const li=e.target.closest('li[data-id]');if(!li)return;const id=cur,iid=li.dataset.id;
+  if(e.target.type!=='file'){const v=e.target.value,t=items().find(i=>isTodo(i)&&v&&same(i.label,v));if(t){setPart(id,K,items().filter(i=>i!==t));detail()}return} // naming a photo after a pending item means it is no longer pending
+  const f=e.target.files[0];if(!f)return;li.querySelector('span').textContent='Saving…';try{const{b}=await shrink(f),it=items(id).find(i=>i.id===iid),n=await store(b,(rows.get(id)?.event||'Outfit')+' '+(it?.label||K));patch(id,{[K]:{...part(rows.get(id),K),items:items(id).map(i=>i.id===iid?{...i,id:n}:i)}})}catch(x){oops(x);const q=li.querySelector('span');if(q)q.textContent='Add a photo'}if(cur===id)detail()};
  $('u-'+K).onchange=async e=>{const id=cur,fs=[...e.target.files],key=id+K;e.target.value='';if(!fs.length)return;upN[key]=(upN[key]||0)+fs.length;detail();
-  for(const f of fs){try{const{b}=await shrink(f),n=await store(b,(rows.get(id)?.event||'Outfit')+' '+K);patch(id,{[K]:{taken:true,items:[...items(id),{id:n,label:''}]}})}catch(x){oops(x)}upN[key]--;if(cur===id)detail()}}}
+  for(const f of fs){try{const{b}=await shrink(f),n=await store(b,(rows.get(id)?.event||'Outfit')+' '+K);setPart(id,K,[...items(id),{id:n,label:''}])}catch(x){oops(x)}upN[key]--;if(cur===id)detail()}}}
 $('del').onclick=()=>{const id=cur,o=rows.get(id);drafts.delete(id);location.hash='';if(!o)return;gone.add(id);clearTimeout(tm[id]);delete pend[id];list();
  const kill=(async()=>{while(fly[id]||!ready)await new Promise(r=>setTimeout(r,60));if(!gone.has(id)||!srv.has(id))return;try{await db.doc('outfits/'+id).delete();srv.delete(id)}catch{gone.delete(id);list();toast('That did not delete. Try again.')}})();
  toast((o.event||'Outfit')+' deleted',async()=>{gone.delete(id);rows.set(id,o);list();await kill;patch(id,o);list()},'Undo',8000,()=>{if(!gone.has(id))return;rows.delete(id);drop([o.photo,...PARTS.flatMap(p=>part(o,p.k).items.map(i=>i.id))])()})};
 
 function route(){const h=location.hash.slice(1),id=/^o[a-z0-9]+$/.test(h)?h:null;if(id&&ready&&!rows.has(id)&&!drafts.has(id)){location.hash='';return}
- const ch=id!==cur;cur=id;pick=null;$('gate').hidden=true;$('list').hidden=!!id;$('det').hidden=!id;if(ch){if(document.activeElement!==document.body)document.activeElement.blur();document.querySelectorAll('li[data-id]').forEach(l=>l.remove());state('');scrollTo(0,0)}id?detail():list()}
+ const ch=id!==cur,from=cur;if(!id&&from)openI=from;cur=id;pick=null;$('gate').hidden=true;$('list').hidden=!!id;$('det').hidden=!id;if(ch){if(document.activeElement!==document.body)document.activeElement.blur();document.querySelectorAll('li[data-id]').forEach(l=>l.remove());state('');document.querySelectorAll('.oth').forEach(f=>{f.hidden=true;f.reset()});scrollTo(0,0)}if(id){detail();if(ch&&jump)$('p-'+jump).scrollIntoView({block:'start'});jump=''}else{list();if(ch&&from)[...$('cards').children].find(c=>c.dataset.c===from)?.scrollIntoView({block:'start'})}}
 addEventListener('hashchange',()=>ME&&route());
 const note=t=>{$('note').hidden=!t;$('note').firstChild.textContent=t||''};
 
@@ -317,7 +361,7 @@ const store2=new Promise(ok=>{try{const q=indexedDB.open('wardrobe',1);q.onupgra
 const stash=async(id,b)=>{try{(await store2)?.transaction('p','readwrite').objectStore('p').put(b,id)}catch{}};
 const cached=async id=>{const d=await store2;return d&&new Promise(ok=>{try{const q=d.transaction('p').objectStore('p').get(id);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch{ok(null)}})};
 const want=[],asked={};let busyN=0;
-function need(id){if(!LINK||url[id]||Date.now()-(asked[id]||0)<20000||!/^[\w-]+$/.test(id))return;asked[id]=Date.now();want.push(id);pump()}
+function need(id){if(!LINK||bare(id)||url[id]||Date.now()-(asked[id]||0)<20000||!/^[\w-]+$/.test(id))return;asked[id]=Date.now();want.push(id);pump()}
 async function pump(){if(busyN>3||!want.length)return;const id=want.shift();busyN++;
  try{let b=await cached(id);if(!b){const r=await again(()=>ask('photo',{id}),1),t=atob(r.b64);b=new Blob([Uint8Array.from(t,c=>c.charCodeAt(0))],{type:'image/jpeg'});stash(id,b)}url[id]=URL.createObjectURL(b);paint(id)}catch{}busyN--;pump()}
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
