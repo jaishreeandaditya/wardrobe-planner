@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Wedding wardrobe</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="googlebot" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffc02e" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#4b0e2d" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-title" content="Wardrobe"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Rozha+One&display=swap">
+<style>
+/* marigold field, wine ink, rani pink for actions */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1f0715);--field:light-dark(#ffc02e,#4b0e2d);--ink:light-dark(#3d0a24,#ffeccf);--mute:light-dark(#754459,#d9b1c0);--pink:light-dark(#c2105c,#ff78ad);--on:light-dark(#fff,#2a0616);--soft:light-dark(#fce8f0,#3a1127);--line:light-dark(#e9cbd8,#62274a)}
+/* his page: peacock teal field, ivory ink, copper for actions */
+.him{--bg:light-dark(#fff,#06191c);--field:light-dark(#0d5560,#0b3a42);--ink:light-dark(#0c2b31,#f3e8d4);--mute:light-dark(#46636a,#a9c4c6);--pink:light-dark(#b03c14,#ff9c6e);--on:light-dark(#fff,#2a0d02);--soft:light-dark(#e2f0ef,#10323a);--line:light-dark(#c3d9da,#28525b)}
+.him #top,.him #bar,.him #sug,#hisDoor{--ink:#fbf0dc;color:var(--ink)}.him #sug{--pink:#ffb489}#ph,.pic{--gf:var(--soft)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,fieldset{margin:0;padding:0;border:0}ul{list-style:none}[hidden]{display:none!important}
+h1,h2{font:400 34px/1.05 "Rozha One",Georgia,serif;text-wrap:balance}h3{font-size:19px;line-height:1.3}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:manipulation}
+input,select{width:100%;height:52px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}img{max-width:100%;display:block}
+.w{max-width:1040px;margin:auto;padding-inline:18px}.go{background:var(--pink);color:var(--on);font-weight:700;border-radius:14px;padding:0 24px;min-height:54px}
+.lnk{color:var(--pink);font-weight:700;padding:0 4px}.m{color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<main id="gate">
+<style>
+#gate{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr 1fr;background:var(--field)}#gate[hidden]{display:none}
+#gate header{padding:26px 18px 16px}#gate header p{margin-top:8px;font-weight:500;min-height:1.5em}
+.door{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;text-align:left;width:100%;padding:0 18px;position:relative;overflow:hidden;background:var(--field);border-top:5px solid var(--ink);color:var(--ink)}
+.door svg{height:min(34vh,290px);width:100%;align-self:start}.door b{display:block;font:400 34px/1.05 "Rozha One",Georgia,serif}.door small{display:block;font-size:16px;font-weight:500;margin-top:8px}.door[disabled]{cursor:default}.door:focus-visible{outline-offset:-8px;outline-color:var(--ink)}
+#hisDoor{--field:light-dark(#0d5560,#0b3a42);--gf:var(--field)}
+@media(min-width:760px){#gate{grid-template:auto 1fr/1fr 1fr}#gate header{grid-column:1/-1;text-align:center}.door{padding-inline:6vw}.door svg{height:58vh}}
+#first{border:0;padding:0;margin:auto auto 0;width:min(100%,520px);height:fit-content;max-width:none;background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0}#first[open]{display:block}#first::backdrop{background:#0009}#first div{padding:26px 22px max(22px,env(safe-area-inset-bottom));display:grid;gap:12px}#first h2{font-size:29px}#first button{color:var(--pink);min-height:50px}#first .go{color:var(--on)}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.hd button{flex:none;font-weight:700;margin:-6px 0 0;padding:0 2px}
+</style>
+<header><h1>Are you Aditya or Jaishree?</h1><p id="gs" role="status">Connecting…</p></header>
+<button class="door" id="hisDoor" data-who="aditya" disabled><span><b>Aditya</b><small></small></span><span class="art"></span></button>
+<button class="door" id="herDoor" data-who="jaishree" disabled><span><b>Jaishree</b><small></small></span><span class="art"></span></button>
+<dialog id="first" aria-labelledby="fh"><div><h2 id="fh"></h2><p id="fp"></p><button class="go" id="fgo">Set up Face ID</button><button id="fno">Not me, go back</button></div></dialog>
+</main>
+<main id="list" hidden>
+<style>
+#top{background:var(--field);padding-top:26px}#top p{margin-top:6px;font-weight:500}
+#rail{display:flex;gap:4px;overflow-x:auto;padding:22px 18px 18px;margin-top:4px;scrollbar-width:none;background:linear-gradient(var(--ink),var(--ink)) 0 26px/100% 5px no-repeat}
+#rail::-webkit-scrollbar{display:none}
+#rail button{flex:0 0 96px;padding:0;display:block;font-size:14px;line-height:1.2;font-weight:500}
+#rail svg{width:96px;height:168px;display:block}#rail span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 4px 0}
+@media(min-width:900px){#rail{padding-inline:max(18px,calc(50vw - 502px))}#rail button{flex-basis:118px}#rail svg{width:118px;height:190px}}
+#cards{padding-block:8px 120px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));column-gap:36px}
+#cards button{display:grid;grid-template-columns:104px 1fr;gap:16px;width:100%;text-align:left;padding:16px 0;border-bottom:1.5px solid var(--line);align-items:start}
+.pic{width:104px;height:138px;border-radius:12px;background:var(--soft);object-fit:cover;object-position:50% 20%;overflow:hidden}.pic svg{width:100%;height:100%;padding:8px}
+#cards h2{font-size:23px;line-height:1.15;overflow-wrap:anywhere}.strip{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:9px 0 8px;max-width:190px}.strip i{flex:1}
+.st{display:flex;flex-wrap:wrap;gap:0 14px;font-size:15px}.st b{font-weight:500}.st .n{color:var(--pink);font-weight:700}
+#say{padding:26px 0;font-size:18px;max-width:34em}
+#add{position:fixed;inset:auto 0 0;padding:12px 18px max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 34%);text-align:center;pointer-events:none}#add button{pointer-events:auto;width:min(100%,420px)}
+.note{background:var(--soft);padding:12px 0;font-weight:500}
+</style>
+<header id="top"><div class="w"><div class="hd"><h1 id="own"></h1><button id="sw">Switch</button></div><p id="sum">10–11 March, Lucknow</p></div><div id="rail"></div></header>
+<div class="note" id="note" role="status" hidden><p class="w"></p></div>
+<div class="w"><p id="say">Opening your outfits…</p><div id="cards"></div></div>
+<div id="add"><button class="go" id="new">Add an outfit</button></div>
+</main>
+
+<main id="det" hidden>
+<style>
+#bar{position:sticky;top:0;z-index:3;background:var(--field)}#bar .w{display:flex;justify-content:space-between;align-items:center;height:56px}#bar button{font-weight:700;padding:0 4px 0 0}#sv{font-size:15px;font-weight:500}
+#f{max-width:620px;padding-bottom:40px}#f>*{margin-top:26px}label,.lb{display:block;font-weight:700;margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{background:var(--soft);border-radius:22px;padding:0 15px;font-size:15px;font-weight:500}
+#ph{position:relative;border-radius:18px;overflow:hidden;background:var(--soft)}#ph>button{display:block;width:100%;padding:0}#big{width:100%;max-height:70vh;object-fit:contain}
+#ph.pick{outline:4px solid var(--pink)}#ph.pick #big{cursor:crosshair}
+.up{display:grid;place-items:center;align-content:center;gap:6px;width:100%;cursor:pointer;text-align:center;margin:0}.up svg{width:88px;height:150px}#ph .up{padding:26px 16px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;padding:0;border:0}input[type=file]:focus-visible+*{outline:3px solid var(--pink)}
+.busy{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 72%,transparent);font-weight:700}
+#pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));margin-top:14px;border-radius:14px;overflow:hidden}#pal button{height:76px;padding:0}#pal button[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 7px var(--ink)}
+#names{margin-top:8px;font-size:16px}.row{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}
+#sug{background:var(--field);border-radius:18px;padding:18px 18px 20px}#sug p{margin-top:6px}#sug ul{margin-top:10px;display:grid;gap:6px}#sug li{padding-left:22px;position:relative}#sug li::before{content:"";position:absolute;left:3px;top:.5em;width:9px;height:9px;background:var(--pink);rotate:45deg}
+.part{border-top:1.5px solid var(--line);padding-top:20px}.q{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.yn{display:flex;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;flex:none}.yn button{width:66px;font-weight:700}.yn [aria-pressed=true]{background:var(--pink);color:var(--on)}
+.its{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin-top:16px}@media(min-width:560px){.its{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.its li{position:relative}.its .t{display:block;width:100%;padding:0;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--soft)}.its img{width:100%;height:100%;object-fit:cover}.its input:not([type=file]){margin-top:7px;height:46px;padding:0 10px;font-size:16px}
+.x{position:absolute;top:0;right:0;width:44px;height:44px;display:grid;place-items:center;padding:0}.x::before{content:"×";width:30px;height:30px;border-radius:50%;background:var(--bg);font:700 21px/28px Mukta;text-align:center}
+.its .up{aspect-ratio:1;border:2px dashed var(--line);border-radius:14px;color:var(--pink);font-weight:700;padding:8px}
+#end{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1.5px solid var(--line);padding-top:20px}
+</style>
+<div id="bar"><div class="w"><button id="back">‹ All outfits</button><span id="sv" role="status"></span></div></div>
+<fieldset class="w" id="f">
+<div><label for="ev">Event</label><input id="ev" maxlength="80" autocomplete="off" placeholder="Name of the event"><div class="chips" id="evc"></div></div>
+<div><p class="lb">Outfit photo</p>
+<div id="ph"><button id="pv" hidden aria-label="See the photo full size"><img id="big" alt="The outfit"></button><label class="up" id="phu"><input type="file" id="pf" accept="image/*"><span id="phs"></span><span class="lnk">Add the outfit photo</span></label><div class="busy" id="pb" hidden>Saving the photo…</div></div>
+<div id="palbox"><div id="pal"></div><p id="names"></p><p class="m" id="hint"></p><div class="row"><button class="lnk" id="cadd">Add a colour</button><button class="lnk" id="crem" hidden>Remove colour</button><button class="lnk" id="cx" hidden>Cancel</button><button class="lnk" id="chg">Change photo</button></div></div></div>
+<div><label for="ty">Type of outfit</label><select id="ty"></select><input id="tyo" maxlength="60" placeholder="Write the type" aria-label="Write the type of outfit" style="margin-top:10px" hidden></div>
+<div id="sug" hidden></div>
+<div id="parts"></div>
+<div id="end"><button class="lnk" id="del">Delete outfit</button><button class="go" id="done">Done</button></div>
+</fieldset></main>
+
+<style>
+#toast{position:fixed;z-index:9;left:50%;translate:-50% 0;bottom:86px;background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 8px 4px 18px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 32px)}#toast button{color:inherit;font-weight:700;text-decoration:underline;padding:0 10px}#toast span{padding-block:9px}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#16040e;color:#fff}dialog[open]{display:grid;grid-template-rows:1fr auto}dialog img{width:100%;height:100%;object-fit:contain;min-height:0}dialog button{color:#fff;font-weight:700;min-height:60px;width:100%}
+</style>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<dialog id="lb" aria-label="Photo"><img alt=""><button>Close</button></dialog>
+<datalist id="dl-jewellery"></datalist><datalist id="dl-accessories"></datalist><datalist id="dl-footwear"></datalist>
+
+<script src="config.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+let TYPES=['Lehenga','Saree','Anarkali','Sharara','Salwar suit','Gown','Indo-western','Other'];
+let EVENTS=['Engagement','Sangeet','Mehendi','Haldi','Wedding','Vidaai','Reception'];
+const PARTS=[
+ {k:'jewellery',n:'Jewellery',ph:'e.g. maang tikka',opts:['Necklace','Choker','Long haar','Earrings','Jhumkas','Maang tikka','Matha patti','Nath','Bangles','Kada','Haath phool','Ring','Anklets','Kamarbandh','Full set']},
+ {k:'accessories',n:'Accessories',ph:'e.g. potli bag',opts:['Potli bag','Clutch','Dupatta','Kaleere','Belt','Hair flowers','Hair pins','Bindi','Sunglasses','Shawl','Watch']},
+ {k:'footwear',n:'Footwear',ph:'e.g. gold heels',opts:['Juttis','Kolhapuris','Block heels','Heels','Wedges','Flats','Sneakers']}];
+const HIS={
+ types:['Sherwani','Bandhgala','Kurta pyjama','Nehru jacket set','Dhoti kurta','Indo-western','Suit or tuxedo','Other'],
+ events:['Engagement','Sangeet','Mehendi','Haldi','Baraat','Wedding','Reception'],
+ jewellery:['e.g. safa brooch',['Safa brooch','Kalgi','Pearl mala','Emerald mala','Chain','Kada','Ring','Buttons','Cufflinks','Lapel pin','Full set']],
+ accessories:['e.g. safa',['Safa','Pheta','Stole','Dupatta','Pocket square','Watch','Belt','Tie','Bow tie','Sword','Sunglasses','Perfume']],
+ footwear:['e.g. gold mojaris',['Mojaris','Juttis','Kolhapuris','Oxfords','Loafers','Derby shoes','Sneakers','Sandals']]};
+const okHex=h=>/^#[0-9a-f]{6}$/.test(h),pal=o=>(Array.isArray(o?.palette)?o.palette:[]).filter(okHex).slice(0,6);
+const part=(o,k)=>({taken:o?.[k]?.taken,items:Array.isArray(o?.[k]?.items)?o[k].items:[]});
+const tname=o=>o.type==='Other'?(o.typeOther||'Other'):o.type||'';
+
+/* ---- colour ---- */
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=c=>'#'+c.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+function lab([r,g,b]){const f=v=>{v/=255;return v>.04045?((v+.055)/1.055)**2.4:v/12.92};r=f(r);g=f(g);b=f(b);
+ const q=t=>t>.008856?Math.cbrt(t):7.787*t+16/116,x=q((.4124*r+.3576*g+.1805*b)/.95047),y=q(.2126*r+.7152*g+.0722*b),z=q((.0193*r+.1192*g+.9505*b)/1.08883);return[116*y-16,500*(x-y),200*(y-z)]}
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),chroma=l=>Math.hypot(l[1],l[2]);
+const NAMED=Object.entries({'Red':'#c8102e','Maroon':'#6d1026','Wine':'#4e1230','Rust':'#a5432a','Coral':'#f2705c','Peach':'#fbc4a4','Blush pink':'#f4cdd0','Baby pink':'#f7b2c4','Rani pink':'#d0186c','Hot pink':'#ee3d8c','Dusty rose':'#c08088','Magenta':'#a3176b','Onion pink':'#b5657a','Orange':'#ef7622','Marigold':'#f8a51b','Mustard':'#c99518','Yellow':'#f9d635','Lemon':'#fbf08c','Gold':'#c9a24b','Champagne':'#ead9b5','Ivory':'#f7f1e3','White':'#ffffff','Beige':'#d8c3a5','Tan':'#b08a62','Brown':'#6b4428','Dark brown':'#38231a','Olive':'#77763a','Mehendi green':'#5f6b1e','Parrot green':'#6fb52c','Mint':'#b4e2c6','Pista':'#c9dba0','Sage':'#9dae91','Emerald':'#0b7a4b','Bottle green':'#10402f','Teal':'#0e7476','Peacock blue':'#075f86','Turquoise':'#3cbfc0','Sky blue':'#9cccec','Powder blue':'#c7dbe8','Royal blue':'#1f47b5','Navy':'#17224d','Lavender':'#c8b5e0','Lilac':'#b995c9','Purple':'#6a2c91','Aubergine':'#3c1a40','Silver':'#c2c5c9','Grey':'#8a8c90','Charcoal':'#3d3e42','Black':'#141214'}).map(([n,h])=>[n,lab(rgb(h))]);
+const cname=h=>{const l=lab(rgb(h));return NAMED.reduce((a,b)=>dist(b[1],l)<dist(a[1],l)?b:a)[0]};
+function cluster(px,k){ // px: [lab,rgb,weight]
+ const c=[px.reduce((a,b)=>b[2]>a[2]?b:a)[0]];
+ while(c.length<k){let best=null,bd=-1;for(const p of px){const d=Math.min(...c.map(q=>dist(q,p[0])))*Math.sqrt(p[2]);if(d>bd){bd=d;best=p}}if(bd<4)break;c.push(best[0])}
+ let out=[];for(let it=0;it<9;it++){out=c.map(()=>({w:0,l:[0,0,0],r:[0,0,0]}));
+  for(const [l,r,w] of px){let m=0,md=1e9;c.forEach((q,i)=>{const d=dist(q,l);if(d<md){md=d;m=i}});const o=out[m];o.w+=w;for(let i=0;i<3;i++){o.l[i]+=l[i]*w;o.r[i]+=r[i]*w}}
+  out.forEach((o,i)=>{if(o.w){c[i]=o.l.map(v=>v/o.w)}})}
+ return out.map((o,i)=>({w:o.w,l:c[i],r:o.r.map(v=>v/(o.w||1))})).filter(o=>o.w>0)}
+function readPalette(cv){const s=110/Math.max(cv.width,cv.height),W=Math.max(8,Math.round(cv.width*s)),H=Math.max(8,Math.round(cv.height*s)),t=document.createElement('canvas');t.width=W;t.height=H;
+ const x=t.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(cv,0,0,W,H);const d=x.getImageData(0,0,W,H).data,all=[],edge=[];
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){const n=(j*W+i)*4,r=[d[n],d[n+1],d[n+2]],l=lab(r),u=(i/W-.5)/.3,v=(j/H-.55)/.42,p=[l,r,.08+Math.exp(-(u*u+v*v))];all.push(p);if(i<W*.07||i>W*.93||j<H*.05)edge.push([l,r,1])}
+ const tot=edge.length,bg=cluster(edge,4).filter(c=>c.w>tot*.12).map(c=>c.l),isBg=all.map(p=>bg.some(b=>dist(b,p[0])<13));
+ const share=isBg.filter(Boolean).length/all.length; // a close-up fills the frame: then nothing is background
+ all.forEach((p,i)=>{if(share<.8&&isBg[i])p[2]*=.012;const h=Math.atan2(p[0][2],p[0][1])*57.3,c=chroma(p[0]);if(h>30&&h<72&&c>14&&c<38&&p[0][0]>35&&p[0][0]<82)p[2]*=.4;if(p[0][0]<16&&c<9)p[2]*=.5});
+ let cs=cluster(all,9).sort((a,b)=>b.w-a.w),keep=[];const sum=cs.reduce((a,c)=>a+c.w,0);
+ for(const c of cs){const near=keep.find(k=>dist(k.l,c.l)<15);if(near)near.w+=c.w;else keep.push(c)}
+ return keep.filter(c=>c.w>sum*.025).map(c=>({...c,s:c.w*(1+chroma(c.l)/60)})).sort((a,b)=>b.s-a.s).slice(0,5).map(c=>hex(c.r))}
+
+/* ---- jewellery ideas: fixed rules, no AI call ---- */
+function family(h){const l=lab(rgb(h)),c=chroma(l),a=(Math.atan2(l[2],l[1])*57.3+360)%360,L=l[0];
+ if(L<17&&c<14)return'black';if(c<9)return L>80?'ivory':'silver';if(c<20&&L>84&&a>50&&a<115)return'ivory';
+ if(a>345||a<12)return L>70?'pastel':L<32?'wine':'pink';if(a<42)return L>72?'pastel':c<30&&L<50?'wine':'red';if(a<66)return L>76?'pastel':c<30?'gold':'orange';
+ if(a<100)return c<48?'gold':'yellow';if(a<175)return L>74?'mint':'green';if(a<290)return L>72?'ice':'blue';return L>68?'lilac':'purple'}
+const MATCH={
+ red:['Antique gold kundan or polki with emerald green drops','Green against red is the classic bridal contrast, and antique gold keeps it rich.'],
+ wine:['Uncut polki in antique gold with pearls','Deep shades swallow small pieces, so pale stones and pearls bring light near the face.'],
+ pink:['Polki or kundan with emerald beads','Green beads stand out on pink, and pearls work if you want it softer.'],
+ pastel:['Pearls with uncut diamonds, in soft or rose gold','Light colours look best with fine, pale pieces. Mint beads add a little colour.'],
+ orange:['Temple gold with ruby or green stones','Warm gold sits naturally with orange and rust.'],
+ yellow:['Gold meenakari with pink or green enamel','A second colour stops gold from disappearing into yellow.'],
+ gold:['Kundan with ruby or emerald stones','The outfit is already golden, so let coloured stones do the work.'],
+ green:['Kundan with pearls and a touch of ruby','Pearl keeps green elegant, and ruby gives it warmth.'],
+ mint:['Pearls and polki with blush pink beads','Soft pink with pale green stays fresh and light.'],
+ blue:['Diamonds in white gold, or antique gold with pearls','White gold looks crisp with blue. Antique gold makes it more traditional.'],
+ ice:['Diamonds or silver-toned pieces with pearls','Cool metals match pale blue better than yellow gold.'],
+ purple:['Polki in antique gold with emerald drops','Purple and green is a royal pairing, and gold ties them together.'],
+ lilac:['Diamonds and pearls in white or rose gold','Delicate, cool-toned pieces suit lilac best.'],
+ ivory:['Polki with big emeralds or rubies','A neutral outfit is the best place for one bold coloured set.'],
+ silver:['Diamonds in white gold with sapphire or emerald','Stay with cool metal, and add one deep stone.'],
+ black:['Antique gold chandbalis or a diamond set','Both stand out on black, so choose one and keep the rest simple.']};
+const PIECES={Lehenga:['Choker with a longer haar','Maang tikka and chandbalis or jhumkas','Kadas or a stack of bangles'],Saree:['One long haar or a layered necklace','Jhumkas','Bangles on both hands'],Anarkali:['Big chandbalis and a maang tikka','Skip the necklace if the neck is embroidered','A cocktail ring or kada'],Sharara:['Choker or collar necklace','Jhoomar or maang tikka','Bangles'],'Salwar suit':['Jhumkas','A few bangles','Small pendant, only for a plain neck'],Gown:['Drop earrings or a slim choker, not both heavy','Bracelet','Cocktail ring'],'Indo-western':['Ear cuffs or one statement earring pair','Stacked rings','A bold cuff'],'':['One strong piece near the face, earrings or a necklace','Maang tikka for the bigger events','Bangles or a kada']};
+const HISMATCH={
+ red:['Ivory or gold safa with an emerald brooch','Red is strong on its own, so keep the turban light and let one green stone stand out.'],
+ wine:['Pearl mala with antique gold buttons','Deep shades need something light near the face, and pearls do that best.'],
+ pink:['Ivory safa with pearls and a soft gold brooch','Ivory calms the pink and keeps the look elegant.'],
+ pastel:['Pearl mala with a safa one shade deeper than the outfit','A slightly deeper turban gives a light outfit some shape.'],
+ orange:['Antique gold brooch with ruby or green stones','Warm gold sits naturally with orange and rust.'],
+ yellow:['Gold buttons with a pink or green safa','A second colour keeps gold from disappearing into yellow.'],
+ gold:['Emerald or ruby brooch with a deep-coloured safa','The outfit is already golden, so let one coloured stone and the turban do the work.'],
+ green:['Pearl mala, gold brooch and a blush or ivory safa','Pearls keep green elegant, and blush is a fresh contrast.'],
+ mint:['Pearl mala with pale gold buttons','Soft tones suit pale green better than heavy gold.'],
+ blue:['Silver-toned buttons and brooch, or antique gold for a traditional look','Both work with blue. Choose one metal and use it everywhere.'],
+ ice:['Silver-toned brooch with pearls','Cool metals match pale blue better than yellow gold.'],
+ purple:['Antique gold brooch with an emerald, and an ivory safa','Purple with green and gold is a royal pairing.'],
+ lilac:['Pearls with silver-toned buttons','Delicate, cool-toned pieces suit lilac best.'],
+ ivory:['Emerald mala with a red, pink or green safa','A neutral outfit is the best place for one bold colour.'],
+ silver:['Silver-toned brooch with a sapphire or emerald','Stay with cool metal, and add one deep stone.'],
+ black:['Gold buttons and one bold brooch','Black needs only one bright metal, so keep the rest simple.']};
+const HISPIECES={Sherwani:['Kalgi or brooch on the safa','One layered mala','Stole on one shoulder'],Bandhgala:['Brooch or pocket chain','Statement buttons and a pocket square','Skip the mala, the closed collar is enough'],'Kurta pyjama':['Kada or a simple chain','Light stole','Watch with a leather strap'],'Nehru jacket set':['Pocket square or a small brooch','Kada or watch, not both','Contrast buttons on the jacket'],'Dhoti kurta':['Pheta or safa with a brooch','Stole over one shoulder','Single mala and a kada'],'Indo-western':['Brooch with a chain','One ring or a cuff','A safa only for the baraat'],'':['Brooch or statement buttons','Kada or watch','Pocket square or stole']};
+function hisIdeas(o,p,f){const cool=['blue','ice','silver','lilac','purple','mint','black'].includes(f);
+ if(/haldi|mehendi|mehndi|mehandi/i.test(o.event||''))return{h:'Flower or bead mala, and nothing precious',w:'Haldi and mehendi stain, so leave the watch, brooch and good shoes for later.',l:['Fresh flower mala','Cotton stole you can wash','Kolhapuris or old sandals']};
+ if(o.type==='Suit or tuxedo')return{h:(cool?'Silver':'Gold')+'-toned cufflinks and watch',w:'Use the same metal for the cufflinks, watch and belt buckle.',l:['Pocket square'+(p[1]?' that picks up the '+cname(p[1]).toLowerCase():''),'Lapel pin, if you skip the pocket square','Belt that matches the shoes']};
+ return{h:HISMATCH[f][0],w:HISMATCH[f][1],l:HISPIECES[o.type]||HISPIECES['']}}
+function ideas(o){const p=pal(o);if(!p.length)return null;const s=p.map((h,i)=>[h,(p.length-i)*(1+chroma(lab(rgb(h)))/70)]).sort((a,b)=>b[1]-a[1])[0][0],f=family(s),m=MATCH[f],day=/haldi|mehendi|mehndi|mehandi/i.test(o.event||'');if(ME==='aditya')return hisIdeas(o,p,f);
+ return day?{h:'Light floral or beaded jewellery',w:'Haldi and mehendi stain, so keep gold and stones for later. Pick flowers or beads that go with '+cname(s).toLowerCase()+'.',l:['Floral earrings and maang tikka','Floral haath phool','Washable bangles']}:{h:m[0],w:m[1],l:PIECES[o.type]||PIECES['']}}
+
+/* ---- garments on the rail ---- */
+let ME='';
+function garment(o,ghost,his){const p=pal(o),a=p[0]||'#e8b6c8',b=p[1]||a,c=p[2]||p[1]||'#c9a24b',I='var(--ink)',S=`stroke="${I}" stroke-width="1.3" stroke-linejoin="round"`,g=(d,f)=>`<path d="${d}" fill="${ghost?'var(--gf,var(--field))':f}" ${S}/>`;
+ const top='M29 27Q40 36 51 27L60 44L52 48L50 43L49 54H31L30 43L28 48L20 44Z',legs=f=>g('M27 74H40L37 130H9Q20 100 27 74Z',f)+g('M40 74H53Q60 100 71 130H43Z',f)+g('M11 123L38 123 37 130H9Z',c)+g('M42 123L69 123 71 130H43Z',c),kurta=g('M29 27Q40 36 51 27L61 50L53 53L50 44L56 78H24L30 44L27 53L19 50Z',a);
+ const D={Lehenga:()=>g(top,b)+g('M31 57H49Q58 92 74 126Q40 138 6 126Q22 92 31 57Z',a)+g('M9 119Q40 130 71 119L74 126Q40 138 6 126Z',c)+(ghost?'':`<path d="M36 58Q30 95 24 127M44 58Q50 95 56 127M40 58V131" stroke="${c}" stroke-width="1.2" fill="none"/>`)+g('M47 28Q58 52 60 104L69 101Q66 48 51 27Z',c),
+ Saree:()=>g(top,b)+g('M30 52H50L58 130Q40 134 22 130Z',a)+g('M50 27Q44 52 28 66L31 78Q52 64 58 44L68 108L76 104L62 40Z',a)+g('M66 98L74 95L76 104L68 108Z',c)+g('M22.5 124Q40 128 57.5 124L58 130Q40 134 22 130Z',c)+(ghost?'':`<path d="M36 72L33 124M41 72V126M46 70L49 124" stroke="${I}" stroke-width=".8" opacity=".5" fill="none"/>`),
+ Anarkali:()=>g('M29 27Q40 36 51 27L64 62L57 65L50 44L49 56Q56 96 72 126Q40 138 8 126Q24 96 31 56L30 44L23 65L16 62Z',a)+g('M31 44H49V56H31Z',b)+g('M11 119Q40 130 69 119L72 126Q40 138 8 126Z',c),
+ Sharara:()=>legs(b)+kurta+g('M25 72H55L56 78H24Z',c),
+ 'Salwar suit':()=>g('M29 90H40L37 131H30Z',b)+g('M40 90H51L50 131H43Z',b)+g('M29 27Q40 36 51 27L64 60L57 63L50 44L57 104H23L30 44L23 63L16 60Z',a)+g('M24 97H56L57 104H23Z',c),
+ Gown:()=>g('M31 27Q40 40 49 27L50 44L48 60Q54 92 70 127Q86 134 62 134Q30 138 12 127Q26 92 32 60L30 44Z',a)+g('M32 57H48V62H32Z',c),
+ 'Indo-western':()=>g('M31 57H49Q55 92 64 130L42 122L18 131Q26 92 31 57Z',a)+g('M29 27Q40 36 51 27L70 76Q58 84 50 66L49 57H31L30 66Q22 84 10 76Z',b)+g('M31 53H49V58H31Z',c)};
+ const sl=g('M23 30L11 72L20 75L28 48Z',a)+g('M57 30L69 72L60 75L52 48Z',a),pants=(y,f=b)=>g(`M28 ${y}H52L51 132H42L40 ${y+16}L38 132H29Z`,f),coat=(y,f=a)=>g(`M33 26H47L57 30L58 50L56 ${y}H24L22 50L23 30Z`,f),collar=g('M34 21H46L47 28H33Z',a),ln=(d,k=I,w=1.2)=>ghost?'':`<path d="${d}" stroke="${k}" stroke-width="${w}" fill="none"/>`,dots=(x,...y)=>ghost?'':y.map(v=>`<circle cx="${x}" cy="${v}" r="1.7" fill="${c}" stroke="${I}" stroke-width=".6"/>`).join(''),cuffs=g('M12.2 67.5L11 72L20 75L21.4 70.5Z',c)+g('M67.8 67.5L69 72L60 75L58.6 70.5Z',c);
+ const M={Sherwani:()=>pants(86)+sl+cuffs+coat(102)+collar+ln('M40 28V102')+dots(40,34,42,50,58,66)+g('M47 26L57 30L56 98H47Z',c),
+ Bandhgala:()=>pants(68)+sl+coat(76)+collar+ln('M40 28V76')+dots(40,35,44,53,62)+g('M45 44H52L51 40L48.5 42L46 39Z',c)+ln('M27 62H34M46 62H53'),
+ 'Kurta pyjama':()=>pants(90)+sl+cuffs+coat(100)+collar+g('M38 28H42V56H38Z',c)+ln('M29 84V100M51 84V100'),
+ 'Nehru jacket set':()=>pants(90)+sl+coat(98)+g('M33 26H47L54 29L55 50L55 72H25L25 50L26 29Z',b)+g('M34 21H46L47 28H33Z',b)+ln('M40 28V72')+dots(40,35,44,53,62),
+ 'Dhoti kurta':()=>g('M26 74H54L62 124L46 131L40 98L34 131L18 124Z',b)+ln('M31 80L24 124M36 82L30 128M49 80L56 124M44 82L50 128',c)+sl+coat(82)+collar+g('M38 28H42V52H38Z',c)+g('M23 30L33 26L58 78L56 90L50 88Z',c),
+ 'Indo-western':()=>pants(78)+sl+cuffs+g('M33 26H47L57 30L58 50L62 110L42 92L24 78L22 50L23 30Z',a)+collar+ln('M46 28L30 84',c,2.4)+dots(43.5,38)+dots(40.5,48)+dots(37.6,58),
+ 'Suit or tuxedo':()=>pants(72,a)+sl+coat(78)+(ghost?g('M33 24H47L40 56Z'):g('M33 24H47L40 56Z','#fff')+g('M38.4 27H41.6L42.6 45L40 50L37.4 45Z',c))+g('M33 24L29 38L33 40L40 57Z',b)+g('M47 24L51 38L47 40L40 57Z',b)+dots(40,62)+ln('M27 64H34M46 64H53')};
+ return`<svg viewBox="0 0 80 140" aria-hidden="true" ${ghost?'opacity=".55"':''}><path d="M40 20V13Q46 11 45 6Q43 1 37 4M40 18L20 30M40 18L60 30" fill="none" stroke="${I}" stroke-width="2" stroke-linecap="round"/>${(M[o.type]&&(his??ME==='aditya')?M[o.type]:D[o.type]||((his??ME==='aditya')?M.Sherwani:D.Gown))()}</svg>`}
+
+/* ---- data ---- */
+const rows=new Map,srv=new Set,gone=new Set,drafts=new Set,pend={},fly={},tm={},url={};
+let db=null,assets=null,ready=false,cur=null,pick=null,failed=false,photoBusy=null;const upN={};
+const BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',src=id=>url[id]||BLANK;
+const show=(im,id)=>{if(!url[id])need(id);if(im.dataset.p===id&&im.src===src(id))return;im.dataset.p=id;im.src=src(id)};
+const paint=id=>document.querySelectorAll('img[data-p]').forEach(im=>{if(im.dataset.p===id)im.src=url[id]});
+const state=t=>$('sv').textContent=t;
+function patch(id,p,wait){rows.set(id,{...(rows.get(id)||{createdAt:Date.now()}),...p});pend[id]={...pend[id],...p};failed=false;state('Saving…');keep();clearTimeout(tm[id]);if(wait)tm[id]=setTimeout(()=>flush(id),600);else flush(id)}
+async function flush(id){clearTimeout(tm[id]);keep();if(!db||!ready||fly[id]||!pend[id]||gone.has(id))return;const p=fly[id]=pend[id];delete pend[id];let ok=true;
+ try{const ref=db.doc('outfits/'+id);if(srv.has(id))await ref.update(p);else{await ref.set({...rows.get(id)});srv.add(id);drafts.delete(id)}}
+ catch(e){ok=false;if(gone.has(id)){delete fly[id];return}if(e?.code==='missing'){delete fly[id];delete pend[id];srv.delete(id);rows.delete(id);keep();if(cur===id)location.hash='';else list();return toast('That outfit was deleted on another phone.')}pend[id]={...p,...pend[id]};failed=true;state('Not saved');toast(e?.code==='full'?e.message:'That did not save yet. It is kept on this phone and will try again.',()=>{failed=false;state('Saving…');flush(id)},'Try again',60000)}
+ delete fly[id];keep();if(ok){if(pend[id])flush(id);else state('Saved')}}
+const flushAll=()=>Object.keys(pend).forEach(flush);
+addEventListener('visibilitychange',()=>document.hidden&&flushAll());addEventListener('pagehide',flushAll);addEventListener('online',()=>{failed=false;flushAll();db?.sync()});
+
+let tt,tend;function toast(t,fn,b='Undo',ms=7000,after){tend?.();clearTimeout(tt);const T=$('toast');T.hidden=false;T.firstChild.textContent=t;const B=T.lastChild;B.hidden=!fn;B.textContent=b;tend=()=>{T.hidden=true;tend=null;after?.()};B.onclick=()=>{T.hidden=true;tend=null;clearTimeout(tt);fn()};tt=setTimeout(()=>tend?.(),ms)}
+const drop=ids=>()=>ids.filter(Boolean).forEach(i=>assets?.delete(i).catch(()=>{}));
+
+/* ---- list ---- */
+const sorted=()=>[...rows].filter(([i])=>!gone.has(i)).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
+const put=(el,h)=>{if(el._h!==h){el._h=h;el.innerHTML=h}};
+function list(){const a=sorted(),full=a.filter(([,o])=>PARTS.every(p=>part(o,p.k).taken===true)).length;
+ $('sum').textContent='10–11 March, Lucknow'+(a.length?` · ${a.length} outfit${a.length>1?'s':''}`+(full?`, ${full} fully sorted`:''):'');
+ put($('rail'),a.map(([i,o])=>`<button data-o="${esc(i)}">${garment(o)}<span>${esc(o.event||'No event yet')}</span></button>`).join('')+Array.from({length:Math.max(0,8-a.length)},(_,i)=>`<button data-new aria-label="Add an outfit" ${i?'tabindex="-1"':''}>${garment({type:TYPES[(i+a.length)%7]},1)}</button>`).join(''));
+ $('say').hidden=a.length>0;if(ready&&!a.length)$('say').textContent='The rail is empty. Tap a hanger to add the first outfit: its event, a photo, and what goes with it.';
+ put($('cards'),a.map(([i,o])=>{const p=pal(o);return`<button data-o="${esc(i)}">${o.photo?`<img class="pic" alt="" data-p="${esc(o.photo)}" src="${src(o.photo)}">`:`<span class="pic">${garment(o)}</span>`}<div><h2>${esc(o.event||'No event yet')}</h2><p class="m">${esc(tname(o)||'Type not chosen')}</p>${p.length?`<div class="strip">${p.map(h=>`<i style="background:${h}"></i>`).join('')}</div>`:''}<p class="st">${PARTS.map(q=>part(o,q.k).taken===true?`<b>✓ ${q.n}</b>`:`<b class="n">${q.n} to get</b>`).join('')}</p></div></button>`}).join(''));a.forEach(([,o])=>o.photo&&!url[o.photo]&&need(o.photo))}
+const open=id=>location.hash=id,fresh=()=>{const id='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);drafts.add(id);open(id)};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o)open(b.dataset.o);else fresh()};
+
+/* ---- one outfit ---- */
+$('parts').innerHTML=PARTS.map(p=>`<section class="part" id="p-${p.k}" style="margin-top:24px"><div class="q"><h3>${p.n} taken?</h3><div class="yn" role="group" aria-label="${p.n} taken?"><button data-y="1">Yes</button><button data-y="0">No</button></div></div><ul class="its"><li class="more"><label class="up"><input type="file" id="u-${p.k}" accept="image/*" multiple><span>Add photos</span></label></li></ul></section>`).join('');
+function dress(who){ME=who;const him=who==='aditya',name=him?'Aditya':'Jaishree';document.documentElement.classList.toggle('him',him);document.title=name+'’s wedding wardrobe';$('own').textContent=name+'’s wedding wardrobe';
+ document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>him&&(m.content=i?'#0b3a42':'#0d5560'));if(him){TYPES=HIS.types;EVENTS=HIS.events;PARTS.forEach(p=>[p.ph,p.opts]=HIS[p.k])}
+$('evc').innerHTML=EVENTS.map(x=>`<button type="button">${x}</button>`).join('');
+$('ty').innerHTML='<option value="">Choose a type</option>'+TYPES.map(t=>`<option>${t}</option>`).join('');
+PARTS.forEach(p=>$('dl-'+p.k).innerHTML=p.opts.map(o=>`<option value="${o}">`).join(''));}
+const set=(el,v)=>{if(document.activeElement!==el&&el.value!==v)el.value=v};
+function detail(){const o=rows.get(cur)||{},p=pal(o);
+ set($('ev'),o.event||'');$('evc').hidden=!!o.event;set($('ty'),TYPES.includes(o.type)?o.type:'');$('tyo').hidden=o.type!=='Other';set($('tyo'),o.typeOther||'');
+ $('pv').hidden=!o.photo;$('phu').hidden=!!o.photo;if(o.photo)show($('big'),o.photo);else{$('big').removeAttribute('src');delete $('big').dataset.p;$('phs').innerHTML=garment({type:o.type||TYPES[0]},1)}
+ $('pb').hidden=photoBusy!==cur;$('palbox').hidden=!o.photo;
+ $('pal').innerHTML=p.map((h,i)=>`<button type="button" data-i="${i}" style="background:${h}" aria-pressed="${pick===i}" aria-label="${cname(h)}, change or remove"></button>`).join('');
+ $('names').textContent=[...new Set(p.map(cname))].join(', ');$('hint').textContent=pick===null?(p.length?'Tap a colour to change or remove it.':''):pick<p.length?'Now tap the photo where the right colour is.':'Tap the photo on the colour you want to add.';
+ $('ph').classList.toggle('pick',pick!==null);$('cadd').hidden=pick!==null||p.length>5;$('crem').hidden=pick===null||pick>=p.length;$('cx').hidden=pick===null;$('chg').hidden=pick!==null;
+ const s=ideas(o);$('sug').hidden=!s;if(s)$('sug').innerHTML=`<h3>${ME==='aditya'?'What would go with it':'Jewellery that would suit it'}</h3><p><b>${esc(s.h)}</b></p><p>${esc(s.w)}</p><ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ for(const q of PARTS){const box=$('p-'+q.k),d=part(o,q.k),ul=box.querySelector('ul'),more=ul.querySelector('.more');box.querySelectorAll('[data-y]').forEach(b=>b.setAttribute('aria-pressed',d.taken===(b.dataset.y==='1')));
+  ul.hidden=d.taken!==true&&!d.items.length;ul.querySelectorAll('li[data-id]').forEach(li=>d.items.some(i=>i.id===li.dataset.id)||li.remove());
+  for(const it of d.items){let li=[...ul.querySelectorAll('li[data-id]')].find(l=>l.dataset.id===it.id);if(!li){li=document.createElement('li');li.dataset.id=it.id;li.innerHTML=`<button class="t" aria-label="See this photo full size"><img alt=""></button><button class="x" aria-label="Remove this photo"></button><input maxlength="60" list="dl-${q.k}" autocomplete="off" placeholder="${q.ph}" aria-label="What is this?">`;show(li.querySelector('img'),it.id);ul.insertBefore(li,more)}set(li.lastChild,it.label||'')}
+  more.querySelector('span').textContent=upN[cur+q.k]?`Saving ${upN[cur+q.k]}…`:'Add photos'}}
+const up=(p,w)=>{patch(cur,p,w);detail()};
+$('ev').oninput=e=>up({event:e.target.value},1);$('tyo').oninput=e=>up({typeOther:e.target.value},1);$('ty').onchange=e=>{up({type:e.target.value});if(e.target.value==='Other')$('tyo').focus()};
+$('evc').onclick=e=>{if(e.target.tagName==='BUTTON')up({event:e.target.textContent})};
+$('back').onclick=$('done').onclick=()=>{flushAll();location.hash=''};
+
+async function shrink(file){const u=URL.createObjectURL(file);try{const im=new Image;im.src=u;await im.decode();const k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+ const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.84));if(!b)throw 0;return{c,b}}catch{throw{message:'That photo could not be opened. Try a JPG or a screenshot of it.'}}finally{URL.revokeObjectURL(u)}}
+async function store(b,name){if(!assets)throw{message:'The website is not connected to Google Drive yet.'};const r=await assets.upload(b,name);url[r.id]=URL.createObjectURL(b);stash(r.id,b);return r.id}
+const oops=e=>toast(['full','too_large'].includes(e?.code)||!e?.code&&e?.message?e.message:'That photo did not save. Check your connection and add it again.');
+$('pf').onchange=async e=>{const f=e.target.files[0],id=cur;e.target.value='';if(!f)return;photoBusy=id;pick=null;detail();
+ try{const{c,b}=await shrink(f),n=await store(b,(rows.get(id)?.event||'Outfit')+' outfit'),old=rows.get(id)?.photo;let p=[];try{p=readPalette(c)}catch{}patch(id,{photo:n,palette:p});drop([old])()}catch(x){oops(x)}photoBusy=null;if(cur===id)detail()};
+$('chg').onclick=()=>$('pf').click();
+$('pal').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;pick=pick===+i?null:+i;detail()};
+$('cadd').onclick=()=>{pick=pal(rows.get(cur)).length;detail();$('ph').scrollIntoView({block:'center',behavior:'smooth'})};$('cx').onclick=()=>{pick=null;detail()};
+$('crem').onclick=()=>{const p=pal(rows.get(cur));p.splice(pick,1);pick=null;up({palette:p})};
+$('pv').onclick=e=>{const o=rows.get(cur);if(pick===null)return zoom(o.photo,'The outfit');if(!e.detail||!url[o.photo])return;
+ const im=$('big'),r=im.getBoundingClientRect(),k=Math.min(r.width/im.naturalWidth,r.height/im.naturalHeight),x=(e.clientX-r.left-(r.width-im.naturalWidth*k)/2)/k,y=(e.clientY-r.top-(r.height-im.naturalHeight*k)/2)/k;if(x<0||y<0||x>im.naturalWidth||y>im.naturalHeight)return;
+ try{const c=document.createElement('canvas');c.width=c.height=1;const g=c.getContext('2d'),q=Math.max(4,im.naturalWidth/90);g.imageSmoothingQuality='high';g.drawImage(im,x-q/2,y-q/2,q,q,0,0,1,1);const d=g.getImageData(0,0,1,1).data,p=pal(o);p[pick]=hex([d[0],d[1],d[2]]);pick=null;up({palette:p})}catch{pick=null;detail();toast('The colour could not be read from this photo. Use Change photo to add it again.')}};
+function zoom(id,alt){const d=$('lb');show(d.firstChild,id);d.firstChild.alt=alt;d.showModal()}$('lb').onclick=()=>$('lb').close();
+for(const q of PARTS){const box=$('p-'+q.k),K=q.k,items=(id=cur)=>part(rows.get(id),K).items;
+ box.onclick=e=>{const y=e.target.closest('[data-y]'),li=e.target.closest('li[data-id]');if(y)return up({[K]:{taken:y.dataset.y==='1',items:items()}});if(!li)return;const iid=li.dataset.id,it=items().find(i=>i.id===iid);
+  if(e.target.closest('.t'))return zoom(iid,it?.label||q.n);if(e.target.closest('.x')){const id=cur,was=items();up({[K]:{...part(rows.get(id),K),items:was.filter(i=>i.id!==iid)}});toast('Photo removed',()=>{patch(id,{[K]:{...part(rows.get(id),K),items:[...items(id),it]}});if(cur===id)detail()},'Undo',7000,drop([iid]))}};
+ box.oninput=e=>{const li=e.target.closest('li[data-id]');if(li)up({[K]:{...part(rows.get(cur),K),items:items().map(i=>i.id===li.dataset.id?{...i,label:e.target.value}:i)}},1)};
+ $('u-'+K).onchange=async e=>{const id=cur,fs=[...e.target.files],key=id+K;e.target.value='';if(!fs.length)return;upN[key]=(upN[key]||0)+fs.length;detail();
+  for(const f of fs){try{const{b}=await shrink(f),n=await store(b,(rows.get(id)?.event||'Outfit')+' '+K);patch(id,{[K]:{taken:true,items:[...items(id),{id:n,label:''}]}})}catch(x){oops(x)}upN[key]--;if(cur===id)detail()}}}
+$('del').onclick=()=>{const id=cur,o=rows.get(id);drafts.delete(id);location.hash='';if(!o)return;gone.add(id);clearTimeout(tm[id]);delete pend[id];list();
+ const kill=(async()=>{while(fly[id]||!ready)await new Promise(r=>setTimeout(r,60));if(!gone.has(id)||!srv.has(id))return;try{await db.doc('outfits/'+id).delete();srv.delete(id)}catch{gone.delete(id);list();toast('That did not delete. Try again.')}})();
+ toast((o.event||'Outfit')+' deleted',async()=>{gone.delete(id);rows.set(id,o);list();await kill;patch(id,o);list()},'Undo',8000,()=>{if(!gone.has(id))return;rows.delete(id);drop([o.photo,...PARTS.flatMap(p=>part(o,p.k).items.map(i=>i.id))])()})};
+
+function route(){const h=location.hash.slice(1),id=/^o[a-z0-9]+$/.test(h)?h:null;if(id&&ready&&!rows.has(id)&&!drafts.has(id)){location.hash='';return}
+ const ch=id!==cur;cur=id;pick=null;$('gate').hidden=true;$('list').hidden=!!id;$('det').hidden=!id;if(ch){if(document.activeElement!==document.body)document.activeElement.blur();document.querySelectorAll('li[data-id]').forEach(l=>l.remove());state('');scrollTo(0,0)}id?detail():list()}
+addEventListener('hashchange',()=>ME&&route());
+const note=t=>{$('note').hidden=!t;$('note').firstChild.textContent=t||''};
+
+/* ---- Google Drive, through the script in config.js ---- */
+const LINK=String(window.SCRIPT_LINK||'').trim();
+let token='';const mem=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{return null}};
+const leave=()=>{token='';mem('who',null);mem('token',null);history.replaceState(null,'',location.pathname);location.reload()};
+async function ask(action,q={},wait=60000){const c=new AbortController,t=setTimeout(()=>c.abort(),wait);let r;
+ try{r=await(await fetch(LINK,{method:'POST',body:JSON.stringify({action,token,...q}),signal:c.signal})).json()}catch{throw{code:'offline'}}finally{clearTimeout(t)}
+ if(!r?.ok){if(r?.code==='signin'&&token){keep();leave()}throw{code:r?.code||'error',message:r?.message}}return r}
+const again=async(f,n=2)=>{for(;;)try{return await f()}catch(e){if(!n--||!['offline','busy','error'].includes(e.code))throw e;await new Promise(r=>setTimeout(r,1500))}};
+/* unsaved changes and the last list stay on this phone, so nothing is lost if it closes */
+function keep(){try{const p={};for(const i of new Set([...Object.keys(pend),...Object.keys(fly)]))if(!gone.has(i))p[i]={...fly[i],...pend[i]};if(ME)localStorage['wardrobe-'+ME]=JSON.stringify({pend:p,rows:[...rows].filter(([i])=>!gone.has(i)),drafts:[...drafts].filter(i=>p[i])})}catch{}}
+const store2=new Promise(ok=>{try{const q=indexedDB.open('wardrobe',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch{ok(null)}});
+const stash=async(id,b)=>{try{(await store2)?.transaction('p','readwrite').objectStore('p').put(b,id)}catch{}};
+const cached=async id=>{const d=await store2;return d&&new Promise(ok=>{try{const q=d.transaction('p').objectStore('p').get(id);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch{ok(null)}})};
+const want=[],asked={};let busyN=0;
+function need(id){if(!LINK||url[id]||Date.now()-(asked[id]||0)<20000||!/^[\w-]+$/.test(id))return;asked[id]=Date.now();want.push(id);pump()}
+async function pump(){if(busyN>3||!want.length)return;const id=want.shift();busyN++;
+ try{let b=await cached(id);if(!b){const r=await again(()=>ask('photo',{id}),1),t=atob(r.b64);b=new Blob([Uint8Array.from(t,c=>c.charCodeAt(0))],{type:'image/jpeg'});stash(id,b)}url[id]=URL.createObjectURL(b);paint(id)}catch{}busyN--;pump()}
+const b64=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
+const settle=async()=>{for(let i=0;i<120&&(Object.keys(pend).length||Object.keys(fly).length);i++)await new Promise(r=>setTimeout(r,500))};
+function drive(){let last=0,run=null;
+ const sync=()=>run||=(async()=>{const mark=edits;try{const r=await ask('list');last=Date.now();note('');
+   if(mark!==edits||Object.keys(fly).length){setTimeout(sync,2500);if(ready)return} // something changed meanwhile: read again
+   const live=new Set(r.rows.map(x=>x.id));for(const x of r.rows){srv.add(x.id);if(gone.has(x.id))continue;rows.set(x.id,{...x.data,...fly[x.id],...pend[x.id]})}
+   for(const i of[...rows.keys()])if(!live.has(i)&&!fly[i]&&!pend[i]&&!drafts.has(i)){srv.delete(i);rows.delete(i)}
+   ready=true;failed=false;keep();route();flushAll()}
+  catch(e){if(!last)setTimeout(sync,6000);note(e.code==='offline'?'Can’t reach Google Drive right now. Check your connection. Changes are kept on this phone.':'Google Drive had a problem. Trying again.')}finally{run=null}})();
+ setInterval(()=>document.hidden||Date.now()-last<25000||sync(),5000);addEventListener('visibilitychange',()=>document.hidden||sync());
+ const one=(action,q)=>again(()=>ask(action,q));
+ db={sync,doc:p=>{const id=p.split('/')[1];return{set:async d=>{await one('save',{id,data:d,create:true});edits++},update:async d=>{await one('save',{id,data:d});edits++},delete:async()=>{await one('remove',{id});edits++}}}};
+ assets={upload:async(b,name)=>{const d=await b64(b);return one('upload',{b64:d,name})},delete:async id=>{await settle();return one('trash',{id})}};sync()}
+let edits=0;
+function enter(who){dress(who);try{const d=JSON.parse(localStorage['wardrobe-'+who]||'{}');(d.drafts||[]).forEach(i=>drafts.add(i));for(const[i,o]of d.rows||[])rows.set(i,o);Object.assign(pend,d.pend||{});for(const i in d.pend)drafts.has(i)||srv.add(i)}catch{}
+ route();drive()}
+$('sw').onclick=async()=>{for(let i=0;i<16&&(Object.keys(pend).length||Object.keys(fly).length);i++){flushAll();await new Promise(r=>setTimeout(r,500))}keep();leave()};
+
+/* ---- Face ID: a passkey made on this phone, checked by the Google script ---- */
+const say=t=>$('gs').textContent=t,doors=[...document.querySelectorAll('.door')],names={aditya:'Aditya',jaishree:'Jaishree'};let hi=null,hiAt=0,chosen='';
+const to64=b=>{let t='';for(const x of new Uint8Array(b))t+=String.fromCharCode(x);return btoa(t)},from64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+doors[0].querySelector('.art').innerHTML=garment({type:'Sherwani',palette:['#f3e6cc','#b8323f','#d3a23f']},0,true);doors[1].querySelector('.art').innerHTML=garment({type:'Lehenga',palette:['#b3123c','#0b7a4b','#d8a63c']},0,false);
+async function hello(quiet){try{hi=await again(()=>ask('hello'),1);hiAt=Date.now();doors.forEach(d=>{d.disabled=false;d.querySelector('small').textContent=hi.keys[d.dataset.who]?'Open with Face ID':'Set up Face ID'});quiet||say('Tap your name.')}catch{say('Can’t reach Google Drive right now. Check your connection.');setTimeout(()=>hello(),5000)}}
+const oopsKey=e=>{say(e?.name==='NotAllowedError'?'Face ID was cancelled. Tap your name to try again.':e?.name==='InvalidStateError'?'This phone already has a passkey for that name.':e?.code==='offline'?'Can’t reach Google Drive right now. Try again.':e?.code&&e.message?e.message:'Face ID did not work. Check that iCloud Keychain is on, then try again.');hello(true)};
+async function opened(p,who){say('Opening…');doors.forEach(d=>d.disabled=true);const r=await p;token=r.token;mem('token',token);mem('who',who);enter(who)}
+doors.forEach(d=>d.onclick=async()=>{const who=chosen=d.dataset.who,id=hi.keys[who];if(!id){$('fh').textContent='Set up '+names[who]+'’s wardrobe';$('fp').textContent='Only do this on '+names[who]+'’s own phone. After this, only '+names[who]+'’s Face ID opens it.';return $('first').showModal()}
+ try{const c=await navigator.credentials.get({publicKey:{challenge:from64(hi.challenge),rpId:location.hostname,allowCredentials:[{type:'public-key',id:from64(id)}],userVerification:'required',timeout:120000}}),r=c.response;
+  await opened(ask('login',{who,id:to64(c.rawId),client:to64(r.clientDataJSON),auth:to64(r.authenticatorData),sig:to64(r.signature)}),who)}catch(e){oopsKey(e)}});
+$('fno').onclick=()=>$('first').close();
+$('fgo').onclick=async()=>{const who=chosen;try{const c=await navigator.credentials.create({publicKey:{challenge:from64(hi.challenge),rp:{id:location.hostname,name:'Wedding wardrobe'},user:{id:new TextEncoder().encode('wardrobe-'+who),name:names[who],displayName:names[who]},pubKeyCredParams:[{type:'public-key',alg:-7}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'required',requireResidentKey:true,userVerification:'required'},attestation:'none',timeout:120000}}),k=c.response.getPublicKey?.();
+  $('first').close();if(!k)throw{code:'x',message:'Update this phone to iOS 16 or later to use Face ID here.'};await opened(ask('register',{who,id:to64(c.rawId),client:to64(c.response.clientDataJSON),key:to64(k)}),who)}catch(e){$('first').close();oopsKey(e)}};
+setInterval(()=>{if(!$('gate').hidden&&!document.hidden&&hi&&Date.now()-hiAt>240000&&!$('first').open)hello(true)},10000);
+addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('gate').hidden&&hi&&Date.now()-hiAt>240000)hello(true)});
+
+if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(LINK)&&!/^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(LINK))say(LINK?'The link in config.js does not look right. It should start with https://script.google.com and end with /exec.':'One step left: open config.js on GitHub and paste your Google script link between the quotes.');
+else if(!self.PublicKeyCredential)say('Open this link in Safari to use Face ID.');
+else if((token=mem('token')||'')&&names[mem('who')])enter(mem('who'));else hello();
+}
+</script></body></html>
